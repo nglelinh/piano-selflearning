@@ -1,0 +1,66 @@
+---
+layout: post
+title: "00-02 Luyện ngón 5 phím C–G (8 ô nhịp)"
+chapter: '00'
+order: 2
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter00
+lesson_type: required
+---
+
+Bài luyện ngón 8 ô nhịp giúp làm quen vị trí 5 phím cơ bản `C–D–E–F–G` ở cả hai tay, đọc nốt đen/nốt trắng trên khuôn nhạc đôi và giữ ổn định nhịp 4/4.
+
+## 1. Thông số kỹ thuật nhanh
+
+<div class="piano-specs-grid">
+  <div class="piano-spec-item"><strong>Giọng (Key)</strong><span>C Major (Đô trưởng)</span></div>
+  <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>4/4</span></div>
+  <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 60 BPM (75%) · ♩ = 80 BPM (100%)</span></div>
+  <div class="piano-spec-item"><strong>Trình độ</strong><span>Nhập môn (Chương 0)</span></div>
+  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Tư thế bàn tay tròn, vị trí 5 ngón C–D–E–F–G, đọc đồng thời khóa Sol & khóa Fa, giữ đều phách nhịp 4/4</span></div>
+</div>
+
+## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
+
+Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo phách và dòng xem trước; nửa dưới là bàn phím 61 phím góc nhìn thẳng trên xuống có dán nhãn `C–B` và highlight màu phân biệt **Tay phải (xanh dương)** / **Tay trái (xanh tím)**.
+
+<div class="piano-video-tabs" data-video-group="luyen_ngon_5_phim_c_g">
+  <div class="piano-tab-bar">
+    <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('luyen_ngon_5_phim_c_g', 'slow', this)">Bản tập chậm — 75% (60 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('luyen_ngon_5_phim_c_g', 'full', this)">Bản chuẩn — 100% (80 BPM)</button>
+  </div>
+  <div class="piano-video-pane active" id="luyen_ngon_5_phim_c_g-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/luyen-ngon-5-phim-c-g-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="luyen_ngon_5_phim_c_g-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/luyen-ngon-5-phim-c-g-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+</div>
+
+## 3. Sheet nhạc đọc trực tiếp & tải PDF
+
+<div class="piano-sheet-actions">
+  <a class="piano-download-btn" href="{{ '/assets/sheets/luyen-ngon-5-phim-c-g/luyen-ngon-5-phim-c-g.pdf' | relative_url }}" download>Tải file PDF để in (Luyện ngón 5 phím C–G (8 ô nhịp).pdf)</a>
+</div>
+
+<div class="piano-sheet-viewer">
+  <figure class="piano-sheet-page"><img src="{{ '/assets/sheets/luyen-ngon-5-phim-c-g/page-01.png' | relative_url }}" alt="Sheet nhạc Luyện ngón 5 phím C–G (8 ô nhịp) — Trang 1" loading="lazy"><figcaption>Trang 1 / 1</figcaption></figure>
+</div>
+
+## 4. Ghi chú luyện tập từng đoạn
+
+<div class="piano-practice-callout">
+  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Tránh nhấc cổ tay quá cao hoặc gồng ngón 4 và ngón 5 khi đi xuống từ G về C ở ô 2, ô 4 và ô 7.
+</div>
+
+- **Đoạn A — Chạy liền bậc lên xuống (Ô 1–4):** Tay phải đi đều `C4–D4–E4–F4–G4` rồi về `C4`; tay trái giữ nốt trắng `C3` và `G2` làm nền hòa âm ổn định.
+- **Đoạn B — Nhảy quãng 3 & Kết trọn (Ô 5–8):** Tập chuyển ngón 1–3–5 (`C4–E4–G4`) ở ô 5–6, sau đó bước đều về `C4` kết trọn cùng hợp âm `C3–G3` ở ô 8.
+
+### Quy trình tập từng tay trước khi ghép
+
+1. **Bước 1 — Đọc & tập riêng tay phải (75% · 60 BPM):** Chơi đúng số ngón, chú ý ngân đủ trường độ và giữ cổ tay thả lỏng.
+2. **Bước 2 — Tập riêng tay trái (60 BPM):** Đảm bảo chuyển vị trí hợp âm/bass gọn gàng, không bị khựng ở vạch nhịp.
+3. **Bước 3 — Ghép hai tay từng 4 ô nhịp:** Bật **Bản tập chậm (75%)** để kiểm tra điểm rơi phách 1 và phách 3.
+4. **Bước 4 — Hoàn thiện tốc độ chuẩn (80 BPM):** Chỉ tăng lên 100% khi đã chơi liền mạch trọn bài 3 lần không vấp.

@@ -1,0 +1,131 @@
+{
+  "slug": "luyen-ngon-5-phim-c-g",
+  "title": "Luyện ngón 5 phím C–G (8 ô nhịp)",
+  "composer": "Bài tập nhập môn · Piano Self-Learning",
+  "key": "C Major (Đô trưởng)",
+  "time_signature": "4/4",
+  "bpm": 80,
+  "level": "Nhập môn (Chương 0)",
+  "techniques": "Tư thế bàn tay tròn, vị trí 5 ngón C–D–E–F–G, đọc đồng thời khóa Sol & khóa Fa, giữ đều phách nhịp 4/4",
+  "summary": "Bài luyện ngón 8 ô nhịp giúp làm quen vị trí 5 phím cơ bản `C–D–E–F–G` ở cả hai tay, đọc nốt đen/nốt trắng trên khuôn nhạc đôi và giữ ổn định nhịp 4/4.",
+  "pitfall_note": "Tránh nhấc cổ tay quá cao hoặc gồng ngón 4 và ngón 5 khi đi xuống từ G về C ở ô 2, ô 4 và ô 7.",
+  "segments": [
+    {
+      "name": "Đoạn A — Chạy liền bậc lên xuống",
+      "measures": "Ô 1–4",
+      "note": "Tay phải đi đều `C4–D4–E4–F4–G4` rồi về `C4`; tay trái giữ nốt trắng `C3` và `G2` làm nền hòa âm ổn định."
+    },
+    {
+      "name": "Đoạn B — Nhảy quãng 3 & Kết trọn",
+      "measures": "Ô 5–8",
+      "note": "Tập chuyển ngón 1–3–5 (`C4–E4–G4`) ở ô 5–6, sau đó bước đều về `C4` kết trọn cùng hợp âm `C3–G3` ở ô 8."
+    }
+  ],
+  "measures": [
+    {
+      "chord": "C",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 1, "notes": ["C4"], "finger": 1},
+        {"beat": 1, "dur": 1, "notes": ["D4"], "finger": 2},
+        {"beat": 2, "dur": 1, "notes": ["E4"], "finger": 3},
+        {"beat": 3, "dur": 1, "notes": ["F4"], "finger": 4}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 2, "notes": ["C3"], "finger": 5},
+        {"beat": 2, "dur": 2, "notes": ["G3"], "finger": 1}
+      ]
+    },
+    {
+      "chord": "G",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 1, "notes": ["G4"], "finger": 5},
+        {"beat": 1, "dur": 1, "notes": ["F4"], "finger": 4},
+        {"beat": 2, "dur": 1, "notes": ["E4"], "finger": 3},
+        {"beat": 3, "dur": 1, "notes": ["D4"], "finger": 2}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 2, "notes": ["B2"], "finger": 5},
+        {"beat": 2, "dur": 2, "notes": ["G3"], "finger": 1}
+      ]
+    },
+    {
+      "chord": "C",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 1, "notes": ["C4"], "finger": 1},
+        {"beat": 1, "dur": 1, "notes": ["E4"], "finger": 3},
+        {"beat": 2, "dur": 1, "notes": ["G4"], "finger": 5},
+        {"beat": 3, "dur": 1, "notes": ["E4"], "finger": 3}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 4, "notes": ["C3", "G3"], "finger": 5}
+      ]
+    },
+    {
+      "chord": "G",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 2, "notes": ["D4"], "finger": 2},
+        {"beat": 2, "dur": 2, "notes": ["G4"], "finger": 5}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 4, "notes": ["G2", "D3"], "finger": 5}
+      ]
+    },
+    {
+      "chord": "C",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 1, "notes": ["C4"], "finger": 1},
+        {"beat": 1, "dur": 1, "notes": ["D4"], "finger": 2},
+        {"beat": 2, "dur": 1, "notes": ["E4"], "finger": 3},
+        {"beat": 3, "dur": 1, "notes": ["G4"], "finger": 5}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 2, "notes": ["C3"], "finger": 5},
+        {"beat": 2, "dur": 2, "notes": ["E3"], "finger": 3}
+      ]
+    },
+    {
+      "chord": "F",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 1, "notes": ["F4"], "finger": 4},
+        {"beat": 1, "dur": 1, "notes": ["E4"], "finger": 3},
+        {"beat": 2, "dur": 1, "notes": ["D4"], "finger": 2},
+        {"beat": 3, "dur": 1, "notes": ["F4"], "finger": 4}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 2, "notes": ["F3"], "finger": 2},
+        {"beat": 2, "dur": 2, "notes": ["C3"], "finger": 5}
+      ]
+    },
+    {
+      "chord": "G",
+      "pedal": false,
+      "rh": [
+        {"beat": 0, "dur": 1, "notes": ["E4"], "finger": 3},
+        {"beat": 1, "dur": 1, "notes": ["D4"], "finger": 2},
+        {"beat": 2, "dur": 1, "notes": ["C4"], "finger": 1},
+        {"beat": 3, "dur": 1, "notes": ["D4"], "finger": 2}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 2, "notes": ["G2"], "finger": 5},
+        {"beat": 2, "dur": 2, "notes": ["G3"], "finger": 1}
+      ]
+    },
+    {
+      "chord": "C",
+      "pedal": true,
+      "pedal_mark": true,
+      "rh": [
+        {"beat": 0, "dur": 4, "notes": ["C4", "E4", "G4"], "finger": 1}
+      ],
+      "lh": [
+        {"beat": 0, "dur": 4, "notes": ["C3", "G3"], "finger": 5}
+      ]
+    }
+  ]
+}

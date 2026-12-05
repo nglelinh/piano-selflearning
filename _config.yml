@@ -1,42 +1,44 @@
 # Setup
-title:               "Your Course Title"
-description:         'Your Course Description'
-url:                 https://your-username.github.io
-baseurl:             '/your-repo-name'
-imgurl:              https://your-username.github.io/your-repo-name/img
-paginate:            5
+title:               "Piano Self-Learning"
+tagline:             "Tự học Piano qua từng tác phẩm"
+description:         "Khóa học tự học Piano theo từng tác phẩm — Sheet nhạc, video khuôn nhạc & bàn phím dán tên nốt C–B"
+url:                 https://nglelinh.github.io
+baseurl:             '/piano-selflearning'
+imgurl:              https://nglelinh.github.io/piano-selflearning/assets
+paginate:            10
 permalink:           pretty
 
 # Multi-language support
-languages:           ["en", "vi"]
-default_lang:        "en"
-exclude_from_localization: ["javascript", "images", "css", "public"]
+languages:           ["vi", "en"]
+default_lang:        "vi"
+exclude_from_localization: ["javascript", "images", "css", "public", "assets"]
 parallel_localization: true
 
 # Language-specific configurations
 t:
-  en:
-    title: "Your Course Title"
-    description: "Your Course Description"
-    home: "Home"
-    chapters: "Chapters"
-    language: "Language"
-    switch_language: "Switch to Vietnamese"
-    required: "Required"
-    optional: "Optional"
   vi:
-    title: "Tiêu đề Khóa học của bạn"
-    description: "Mô tả khóa học của bạn"
+    title: "Piano Self-Learning"
+    description: "Khóa học tự học Piano theo từng tác phẩm — Sheet nhạc, video khuôn nhạc & bàn phím dán tên nốt C–B"
     home: "Trang chủ"
     chapters: "Các chương"
     language: "Ngôn ngữ"
-    switch_language: "Chuyển sang tiếng Anh"
-    required: "Bắt buộc"
-    optional: "Tùy chọn"
+    switch_language: "Switch to English"
+    required: "Cốt lõi"
+    optional: "Mở rộng"
+  en:
+    title: "Piano Self-Learning"
+    description: "Self-paced Piano course by repertoire — Sheet music, split-screen tutorial videos & C–B labeled keyboard"
+    home: "Home"
+    chapters: "Chapters"
+    language: "Language"
+    switch_language: "Chuyển sang tiếng Việt"
+    required: "Core"
+    optional: "Optional"
+
 # About/contact
 author:
-  name:              Your Name
-  email:             your.email@example.com
+  name:              Nguyen Le Linh
+  email:             nglelinh@gmail.com
 
 # Gems
 plugins:
@@ -51,9 +53,22 @@ collections:
     output: true
     permalink: /:categories/:title/
 
+# Exclude non-site tooling
+exclude:
+  - piano_studio
+  - src
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml
+  - AGENTS.md
+  - SETUP.md
+  - DEPLOYMENT.md
+  - CONTRIBUTING.md
+  - vendor
+
 # Custom vars
-version:             0.0.1
-markdown: kramdown
+version:             1.0.0
+markdown:            kramdown
 
 # Analytics
 google_analytics_id: ""

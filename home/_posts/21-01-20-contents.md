@@ -2,65 +2,21 @@
 layout: post
 title: contents
 chapter: home
-order: 1
-owner: Your Name
+order: 2
+owner: Nguyen Le Linh
 ---
 
-A comprehensive introduction to [your course subject], covering fundamental concepts, practical applications, and advanced topics.
+## Khung chương trình (từ nhập môn đến độc tấu)
 
-# Course Objectives
+| Chương | Trọng tâm kỹ thuật | Bài tập / Tác phẩm |
+| :--- | :--- | :--- |
+| **[Chương 0: Nhập môn & Nền tảng bàn phím]({{ '/contents/vi/chapter00/' | relative_url }})** | Tư thế, vị trí nốt `C–B`, đọc khóa Sol/Fa, nhịp 4/4 & 3/4 | [Luyện ngón 5 phím C–G (8 ô nhịp)]({{ '/contents/vi/chapter00/00_02_luyen_ngon_5_phim_c_g/' | relative_url }}) *(có video 75%/100% & PDF)* |
+| **[Chương 1: Giai điệu & Hợp âm cơ bản]({{ '/contents/vi/chapter01/' | relative_url }})** | Giai điệu tay phải + hợp âm nguyên/rải đơn giản (C Major) | [Ode to Joy — Easy C Major]({{ '/contents/vi/chapter01/01_02_ode_to_joy_c_major/' | relative_url }}) *(có video 75%/100% & PDF)* · Canon in C (Easy) · Minuet in G |
+| **[Chương 2: Đệm rải, Chuyển khóa & Pedal]({{ '/contents/vi/chapter02/' | relative_url }})** | Đệm rải, chuyển khóa Sol/Fa tay trái, dùng pedal theo hợp âm | [Proud of You (C Major — Phương Thy)]({{ '/contents/vi/chapter02/02_02_proud_of_you_c_major/' | relative_url }}) *(có video Full HD)* |
+| **[Chương 3: Nhạc phim trữ tình]({{ '/contents/vi/chapter03/' | relative_url }})** | 1–2 dấu hóa (`F#`), staccato, chạy móc kép | [A Town With An Ocean View (Em — Linh Nhi)]({{ '/contents/vi/chapter03/03_02_a_town_with_an_ocean_view_em/' | relative_url }}) *(có video 75%/100%)* |
+| **[Chương 4: Ballad & Pop đương đại]({{ '/contents/vi/chapter04/' | relative_url }})** | Mở rộng quãng, sắc thái động | *River Flows in You*, *Kiss the Rain*, *Mariage d'Amour* *(đang bổ sung)* |
+| **[Chương 5: Cổ điển nhập môn]({{ '/contents/vi/chapter05/' | relative_url }})** | Đối âm nhẹ, kiểm soát lực ngón | *Prelude in C Major (Bach)*, *Für Elise*, *Gymnopédie No. 1* *(đang bổ sung)* |
 
-- Provide students with a solid foundation in [subject area] to support their learning and professional development.
+## Quy trình sản xuất bài học tự động (`piano_studio/`)
 
-- Enable students to understand key concepts and apply them to solve real-world problems.
-
-- Develop analytical and critical thinking skills through hands-on exercises and projects.
-
-- Prepare students for advanced study or professional work in [related field].
-
-## Course Outline
-
-The course is divided into the following chapters:
-
-### Chapter 0: Introduction
-- Overview of the course
-- Fundamental concepts
-- Course structure and expectations
-
-### Chapter 1: [Topic 1]
-- Subtopic 1.1
-- Subtopic 1.2
-- Practical applications
-
-### Chapter 2: [Topic 2]
-- Subtopic 2.1
-- Subtopic 2.2
-- Case studies
-
-### Chapter 3: [Topic 3]
-- Advanced concepts
-- Integration with previous topics
-- Real-world examples
-
-*Add more chapters as needed for your course*
-
-## Main Textbooks
-
-- [Author Name], [Book Title], [Publisher], [Year].
-
-- [Author Name], [Book Title], [Publisher], [Year].
-
-## References
-
-- [Author Name], [Book Title], [Publisher], [Year].
-
-- [Author Name], [Book Title], [Publisher], [Year].
-
-- [Author Name], [Book Title], [Publisher], [Year].
-
-## Additional Resources
-
-- Online tutorials and documentation
-- Video lectures (if available)
-- Practice problems and solutions
-- Community forums and discussion groups
+Toàn bộ công cụ dựng sheet, tổng hợp âm thanh piano stereo 48kHz có pedal ngân & reverb, render video Split-Screen Full HD (75% & 100%) và sinh bài học Markdown 4 phần đã được đóng gói ngay trong thư mục [`piano_studio/`](https://github.com/nglelinh/piano-selflearning/tree/main/piano_studio) của kho lưu trữ.
