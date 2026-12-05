@@ -1,8 +1,9 @@
-# Config for the Cloudflare Pages build (site served from the domain root, with Mezon login).
+# Config for the Cloudflare Pages build (site served from the domain root).
 # Build:  bundle exec jekyll build --config _config.yml,_config.cloudflare.yml
 url: "https://piano-selflearning.pages.dev"
 baseurl: ""
 imgurl: /img
 
+# Mezon login disabled 2026-12-06 (site is public). Set back to true to re-enable the gate.
 mezon_login:
-  enabled: true
+  enabled: false
