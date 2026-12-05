@@ -51,6 +51,7 @@ def run_pipeline(
             pdf_path=out_pdf,
             png_dir=sheet_dir,
             measures_per_system=measures_per_system,
+            system_measure_counts=score.get("system_measure_counts"),
         )
     else:
         png_paths, system_crops = engrave_json_sheet(

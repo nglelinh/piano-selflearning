@@ -335,6 +335,7 @@ def process_pdf_sheet(
     png_dir: Path,
     measures_per_system: int = 4,
     render_scale: float = 2.5,
+    system_measure_counts: list[int] | None = None,
 ) -> tuple[list[Path], list[SystemCrop]]:
     """Render an existing PDF sheet to page PNGs and detect grand-staff systems + barlines."""
     png_dir.mkdir(parents=True, exist_ok=True)
@@ -350,46 +351,84 @@ def process_pdf_sheet(
         pil_img.save(png_path, optimize=True)
         png_paths.append(png_path)
 
-        # Detect horizontal staff regions via row ink density
+        # Detect true horizontal staff lines (rows with >45% dark pixels across page width)
         gray = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2GRAY)
-        dark = (gray < 180).astype(np.uint8)
+        dark = (gray < 225).astype(np.uint8)
         row_proj = dark.mean(axis=1)
-        active_rows = np.where(row_proj > 0.015)[0]
-        if active_rows.size == 0:
+        staff_rows = np.where(row_proj > 0.35)[0]
+        if staff_rows.size == 0:
             continue
 
-        # Group contiguous bands with a gap threshold of 35px
-        bands: list[tuple[int, int]] = []
-        start_r = int(active_rows[0])
-        prev_r = start_r
-        for r in active_rows[1:]:
-            if int(r) - prev_r > 40:
-                if prev_r - start_r > 60:
-                    bands.append((max(0, start_r - 18), min(gray.shape[0], prev_r + 18)))
-                start_r = int(r)
-            prev_r = int(r)
-        if prev_r - start_r > 60:
-            bands.append((max(0, start_r - 18), min(gray.shape[0], prev_r + 18)))
+        # Cluster staff rows into individual staves (gap > 14px), then pair/group into grand-staff systems
+        staves: list[tuple[int, int]] = []
+        s0 = int(staff_rows[0])
+        sp = s0
+        for r in staff_rows[1:]:
+            if int(r) - sp > 14:
+                if sp - s0 >= 12:
+                    staves.append((s0, sp))
+                s0 = int(r)
+            sp = int(r)
+        if sp - s0 >= 12:
+            staves.append((s0, sp))
 
-        img_w = pil_img.size[0]
+        # Pair consecutive staves into grand-staff systems (2 staves per grand staff)
+        bands: list[tuple[int, int]] = []
+        img_h, img_w = gray.shape
+        i = 0
+        while i < len(staves):
+            if i + 1 < len(staves):
+                y_top = staves[i][0]
+                y_bot = staves[i + 1][1]
+                # Pad generously above/below for chords, lyrics, fingerings, ledger lines
+                pad_top = max(48, int((y_bot - y_top) * 0.32))
+                pad_bot = max(48, int((y_bot - y_top) * 0.32))
+                y0 = max(0, y_top - pad_top)
+                y1 = min(img_h, y_bot + pad_bot)
+                if bands and y0 < bands[-1][1]:
+                    mid = (bands[-1][1] + y0) // 2
+                    bands[-1] = (bands[-1][0], mid)
+                    y0 = mid
+                bands.append((y0, y1))
+                i += 2
+            else:
+                y_top, y_bot = staves[i]
+                bands.append((max(0, y_top - 45), min(img_h, y_bot + 45)))
+                i += 1
+
         for y0, y1 in bands:
             crop = pil_img.crop((0, y0, img_w, y1))
-            usable_x0 = int(img_w * 0.08)
-            usable_x1 = int(img_w * 0.94)
-            step = (usable_x1 - usable_x0) / max(1, measures_per_system)
+            m_cnt = (
+                system_measure_counts[sys_idx]
+                if system_measure_counts and sys_idx < len(system_measure_counts)
+                else measures_per_system
+            )
+            # Detect left/right staff bounds horizontally
+            band_dark = dark[y0:y1, :]
+            col_proj = band_dark.mean(axis=0)
+            active_cols = np.where(col_proj > 0.08)[0]
+            if active_cols.size > 10:
+                staff_x0 = int(active_cols[0])
+                staff_x1 = int(active_cols[-1])
+                usable_x0 = staff_x0 + int((staff_x1 - staff_x0) * 0.06)
+                usable_x1 = staff_x1 - int((staff_x1 - staff_x0) * 0.01)
+            else:
+                usable_x0 = int(img_w * 0.08)
+                usable_x1 = int(img_w * 0.94)
+            step = (usable_x1 - usable_x0) / max(1, m_cnt)
             ranges = [
-                (int(usable_x0 + i * step), int(usable_x0 + (i + 1) * step))
-                for i in range(measures_per_system)
+                (int(usable_x0 + j * step), int(usable_x0 + (j + 1) * step))
+                for j in range(m_cnt)
             ]
             system_crops.append(
                 SystemCrop(
                     system_idx=sys_idx,
                     image=crop,
-                    measure_indices=list(range(m_cursor, m_cursor + measures_per_system)),
+                    measure_indices=list(range(m_cursor, m_cursor + m_cnt)),
                     measure_x_ranges=ranges,
                 )
             )
-            m_cursor += measures_per_system
+            m_cursor += m_cnt
             sys_idx += 1
 
     return png_paths, system_crops

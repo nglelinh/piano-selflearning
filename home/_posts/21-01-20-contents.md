@@ -6,17 +6,17 @@ order: 2
 owner: Nguyen Le Linh
 ---
 
-## Khung chương trình (từ nhập môn đến độc tấu)
+## Khung chương trình (từ nhập môn đến độc tấu — 100% từ sheet nhạc gốc)
 
 | Chương | Trọng tâm kỹ thuật | Bài tập / Tác phẩm |
 | :--- | :--- | :--- |
-| **[Chương 0: Nhập môn & Nền tảng bàn phím]({{ '/contents/vi/chapter00/' | relative_url }})** | Tư thế, vị trí nốt `C–B`, đọc khóa Sol/Fa, nhịp 4/4 & 3/4 | [Luyện ngón 5 phím C–G (8 ô nhịp)]({{ '/contents/vi/chapter00/00_02_luyen_ngon_5_phim_c_g/' | relative_url }}) *(có video 75%/100% & PDF)* |
-| **[Chương 1: Giai điệu & Hợp âm cơ bản]({{ '/contents/vi/chapter01/' | relative_url }})** | Giai điệu tay phải + hợp âm nguyên/rải đơn giản (C Major) | [Ode to Joy — Easy C Major]({{ '/contents/vi/chapter01/01_02_ode_to_joy_c_major/' | relative_url }}) *(có video 75%/100% & PDF)* · Canon in C (Easy) · Minuet in G |
-| **[Chương 2: Đệm rải, Chuyển khóa & Pedal]({{ '/contents/vi/chapter02/' | relative_url }})** | Đệm rải, chuyển khóa Sol/Fa tay trái, dùng pedal theo hợp âm | [Proud of You (C Major — Phương Thy)]({{ '/contents/vi/chapter02/02_02_proud_of_you_c_major/' | relative_url }}) *(có video Full HD)* |
-| **[Chương 3: Nhạc phim trữ tình]({{ '/contents/vi/chapter03/' | relative_url }})** | 1–2 dấu hóa (`F#`), staccato, chạy móc kép | [A Town With An Ocean View (Em — Linh Nhi)]({{ '/contents/vi/chapter03/03_02_a_town_with_an_ocean_view_em/' | relative_url }}) *(có video 75%/100%)* |
-| **[Chương 4: Ballad & Pop đương đại]({{ '/contents/vi/chapter04/' | relative_url }})** | Mở rộng quãng, sắc thái động | *River Flows in You*, *Kiss the Rain*, *Mariage d'Amour* *(đang bổ sung)* |
-| **[Chương 5: Cổ điển nhập môn]({{ '/contents/vi/chapter05/' | relative_url }})** | Đối âm nhẹ, kiểm soát lực ngón | *Prelude in C Major (Bach)*, *Für Elise*, *Gymnopédie No. 1* *(đang bổ sung)* |
+| **[Chương 0: Nhập môn & Nền tảng bàn phím]({{ '/contents/vi/chapter00/' | relative_url }})** | Tư thế, vị trí nốt `C–B`, đọc khóa Sol/Fa, nhịp 4/4 & 3/4 | [Luyện ngón 5 phím C–G (8 ô nhịp)]({{ '/contents/vi/chapter00/00_02_luyen_ngon_5_phim_c_g/' | relative_url }}) *(video 75%/100% & PDF)* |
+| **[Chương 1: Giai điệu & Hợp âm cơ bản]({{ '/contents/vi/chapter01/' | relative_url }})** | Giai điệu tay phải + hợp âm nguyên/rải cơ bản (`C Major` & `A Minor`) | [Ode to Joy — Easy C Major]({{ '/contents/vi/chapter01/01_02_ode_to_joy_c_major/' | relative_url }}) · [Autumn Leaves — Part 1 (Reeves Wong)]({{ '/contents/vi/chapter01/01_03_autumn_leaves_part1_reeves_wong/' | relative_url }}) *(đều có video 75%/100% & PDF gốc)* |
+| **[Chương 2: Đệm rải, Chuyển khóa & Pedal]({{ '/contents/vi/chapter02/' | relative_url }})** | Đệm rải 1–5–8–5, chuyển khóa Sol/Fa tay trái, dùng pedal theo hợp âm | [Proud of You (C Major — Phương Thy)]({{ '/contents/vi/chapter02/02_02_proud_of_you_c_major/' | relative_url }}) · [Beautiful in White (Easy — ThaiTV)]({{ '/contents/vi/chapter02/02_03_beautiful_in_white_thaitv_c_major/' | relative_url }}) *(đều có video Full HD & PDF gốc)* |
+| **[Chương 3: Nhạc phim trữ tình]({{ '/contents/vi/chapter03/' | relative_url }})** | 1–2 dấu hóa (`F#`), staccato, chạy móc kép | [A Town With An Ocean View (Em — Linh Nhi)]({{ '/contents/vi/chapter03/03_02_a_town_with_an_ocean_view_em/' | relative_url }}) *(video 75%/100%)* |
+| **[Chương 4: Ballad & Pop đương đại]({{ '/contents/vi/chapter04/' | relative_url }})** | Mở rộng quãng, sắc thái động | *Đang dựng từ các file sheet gốc đã gửi (Kiss the Rain, Remember, A Thousand Years, Beautiful in White...)* |
+| **[Chương 5: Cổ điển nhập môn]({{ '/contents/vi/chapter05/' | relative_url }})** | Đối âm nhẹ, kiểm soát lực ngón | *Đang dựng từ các file sheet gốc đã gửi (Canon in D — Easy, Autumn Leaves — Ostuni...)* |
 
 ## Quy trình sản xuất bài học tự động (`piano_studio/`)
 
-Toàn bộ công cụ dựng sheet, tổng hợp âm thanh piano stereo 48kHz có pedal ngân & reverb, render video Split-Screen Full HD (75% & 100%) và sinh bài học Markdown 4 phần đã được đóng gói ngay trong thư mục [`piano_studio/`](https://github.com/nglelinh/piano-selflearning/tree/main/piano_studio) của kho lưu trữ.
+Toàn bộ công cụ nhận diện khuông nhạc trực tiếp từ PDF gốc, tổng hợp âm thanh piano stereo 48kHz có pedal ngân & reverb, render video Split-Screen Full HD (75% & 100%) và sinh bài học Markdown 4 phần đã được đóng gói ngay trong thư mục [`piano_studio/`](https://github.com/nglelinh/piano-selflearning/tree/main/piano_studio) của kho lưu trữ.
