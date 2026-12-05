@@ -1,0 +1,4 @@
+# Cloudflare Pages static redirects (served by the CDN, no Pages Function runs).
+# Old GitHub Pages address https://nglelinh.github.io/piano-selflearning/ -> same page at the domain root.
+/piano-selflearning/*  /:splat  301
+/piano-selflearning  /  301
