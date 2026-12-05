@@ -1,0 +1,684 @@
+{
+  "slug": "gymnopedie-no-1-satie",
+  "title": "Gymnopédie No. 1 (D Major — Erik Satie)",
+  "composer": "Erik Satie",
+  "key": "D Major (Rê trưởng — 2 dấu thăng: F#, C#)",
+  "time_signature": "3/4",
+  "bpm": 72,
+  "level": "Cổ điển nhập môn (Chương 5)",
+  "techniques": "Nhịp 3/4 chậm rãi (Lent et douloureux), bước nhảy tay trái từ nốt bass lên hợp âm 7 trưởng (Gmaj7 – Dmaj7), điều khiển sắc thái p/pp và pedal sạch",
+  "summary": "16 ô nhịp mở đầu trọn vẹn của kiệt tác ấn tượng **Gymnopédie No. 1** (**Erik Satie**) ở giọng gốc **D Major** — bài học tuyệt vời về cách lắng nghe độ ngân, giữ nhịp chậm ổn định và thả lỏng hoàn toàn cổ tay.",
+  "pitfall_note": "Tay trái phải nhảy quãng khá rộng từ nốt bass thấp (`G2` hoặc `D2`) lên hợp âm `B3–D4–F#4` / `A3–C#4–F#4` ở phách 2. Hãy **nhấc cổ tay theo hình vòng cung mềm** thay vì vươn căng ngón, và luôn giữ hợp âm phách 2 thật khẽ (`pp`) để tiếng đàn bay bổng.",
+  "segments": [
+    {
+      "name": "Mở đầu — Con lắc Gmaj7 – Dmaj7",
+      "measures": "Ô 1–2",
+      "note": "Thiết lập nhịp 3/4 chậm đều và màu sắc mơ màng bằng hai hợp âm 7 trưởng luân phiên ở tay trái."
+    },
+    {
+      "name": "Câu A1 — Giai điệu ngân dài",
+      "measures": "Ô 3–8",
+      "note": "Tay phải cất lên giai điệu kinh điển `F#5 – A5 | G5 – F#5 – C#5 | B4 – C#5 – D5 | A4` rồi lắng xuống nốt trắng chấm dôi `F#4`."
+    },
+    {
+      "name": "Câu A2 — Lặp lại sâu lắng",
+      "measures": "Ô 9–12",
+      "note": "Chơi lại câu giai điệu chính với âm sắc mềm hơn một chút, lắng nghe độ hòa quyện giữa giai điệu và hợp âm 7 trưởng."
+    },
+    {
+      "name": "Câu B & Kết — Chuyển màu thứ sang D Major",
+      "measures": "Ô 13–16",
+      "note": "Mở sang chuỗi `F#m – Bm – Em – A7` rồi giải quyết thanh thản về chủ âm `Dmaj7` ở ô 16."
+    }
+  ],
+  "measures": [
+    {
+      "chord": "Gmaj7",
+      "pedal": true,
+      "pedal_mark": true,
+      "rh": [],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "B3",
+            "D4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Gmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "F#5"
+          ],
+          "finger": 3
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "A5"
+          ],
+          "finger": 5
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "B3",
+            "D4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G5"
+          ],
+          "finger": 4
+        },
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "F#5"
+          ],
+          "finger": 3
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "C#5"
+          ],
+          "finger": 2
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Gmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "B4"
+          ],
+          "finger": 1
+        },
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "C#5"
+          ],
+          "finger": 2
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "D5"
+          ],
+          "finger": 3
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "B3",
+            "D4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "A4"
+          ],
+          "finger": 1
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Gmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "F#4"
+          ],
+          "finger": 2
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "B3",
+            "D4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "F#4"
+          ],
+          "finger": 2
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Gmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "F#5"
+          ],
+          "finger": 3
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "A5"
+          ],
+          "finger": 5
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "B3",
+            "D4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G5"
+          ],
+          "finger": 4
+        },
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "F#5"
+          ],
+          "finger": 3
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "C#5"
+          ],
+          "finger": 2
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Gmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "B4"
+          ],
+          "finger": 1
+        },
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "C#5"
+          ],
+          "finger": 2
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "D5"
+          ],
+          "finger": 3
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "G2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "B3",
+            "D4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "A4"
+          ],
+          "finger": 1
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "F#m",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "C#5"
+          ],
+          "finger": 2
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "F#2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Bm",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "F#5"
+          ],
+          "finger": 5
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "B2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "D4",
+            "F#4",
+            "B4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Em / A7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "E5"
+          ],
+          "finger": 4
+        },
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "D5"
+          ],
+          "finger": 3
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "C#5"
+          ],
+          "finger": 2
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "E2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 1.0,
+          "notes": [
+            "G3",
+            "B3",
+            "E4"
+          ],
+          "finger": 1
+        },
+        {
+          "beat": 2.0,
+          "dur": 1.0,
+          "notes": [
+            "G3",
+            "C#4",
+            "E4"
+          ],
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "chord": "Dmaj7",
+      "pedal": true,
+      "pedal_mark": false,
+      "rh": [
+        {
+          "beat": 0.0,
+          "dur": 3.0,
+          "notes": [
+            "D5"
+          ],
+          "finger": 3
+        }
+      ],
+      "lh": [
+        {
+          "beat": 0.0,
+          "dur": 1.0,
+          "notes": [
+            "D2"
+          ],
+          "finger": 5
+        },
+        {
+          "beat": 1.0,
+          "dur": 2.0,
+          "notes": [
+            "A3",
+            "C#4",
+            "F#4"
+          ],
+          "finger": 1
+        }
+      ]
+    }
+  ]
+}

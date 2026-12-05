@@ -126,14 +126,18 @@ def _prepare_system_stage(
     draw.rectangle([0, 0, WIDTH, HEADER_H], fill=(32, 32, 32))
     bpm_eff = int(round(float(score.get("bpm", 84)) * tempo_ratio))
     speed_label = f"{int(round(tempo_ratio * 100))}% ({bpm_eff} BPM)"
-    title_text = f"{score['title']}  —  {score.get('key', 'C Major')}  |  {score.get('time_signature', '4/4')}"
-    draw.text((28, 17), title_text, fill=(255, 255, 255), font=font_title)
-
-    # Right-aligned legend & tempo badge
+    # Right-aligned legend & tempo badge (measure first to prevent header overlap)
     badge = f"Tốc độ: {speed_label}   |   Tay phải (Xanh dương)  ·  Tay trái (Xanh tím)"
     bbox = draw.textbbox((0, 0), badge, font=font_meta)
     bw = bbox[2] - bbox[0]
     draw.text((WIDTH - bw - 28, 21), badge, fill=(212, 212, 216), font=font_meta)
+
+    key_short = score.get("key", "C Major").split("(")[0].strip()
+    title_text = f"{score['title']}  —  {key_short}  |  {score.get('time_signature', '4/4')}"
+    max_title_w = WIDTH - bw - 88
+    while draw.textbbox((0, 0), title_text, font=font_title)[2] > max_title_w and len(title_text) > 12:
+        title_text = title_text[:-2].rstrip() + "…"
+    draw.text((28, 17), title_text, fill=(255, 255, 255), font=font_title)
 
     # Active system (upper 390px of stage)
     active_box_h = 370
