@@ -336,6 +336,7 @@ def process_pdf_sheet(
     measures_per_system: int = 4,
     render_scale: float = 2.5,
     system_measure_counts: list[int] | None = None,
+    staves_per_system: int = 2,
 ) -> tuple[list[Path], list[SystemCrop]]:
     """Render an existing PDF sheet to page PNGs and detect grand-staff systems + barlines."""
     png_dir.mkdir(parents=True, exist_ok=True)
@@ -377,10 +378,21 @@ def process_pdf_sheet(
         img_h, img_w = gray.shape
         i = 0
         while i < len(staves):
-            if i + 1 < len(staves):
+            if staves_per_system == 1:
+                y_top, y_bot = staves[i]
+                pad_top = max(56, int((y_bot - y_top) * 1.15))
+                pad_bot = max(68, int((y_bot - y_top) * 1.45))
+                y0 = max(0, y_top - pad_top)
+                y1 = min(img_h, y_bot + pad_bot)
+                if bands and y0 < bands[-1][1]:
+                    mid = (bands[-1][1] + y0) // 2
+                    bands[-1] = (bands[-1][0], mid)
+                    y0 = mid
+                bands.append((y0, y1))
+                i += 1
+            elif i + 1 < len(staves):
                 y_top = staves[i][0]
                 y_bot = staves[i + 1][1]
-                # Pad generously above/below for chords, lyrics, fingerings, ledger lines
                 pad_top = max(48, int((y_bot - y_top) * 0.32))
                 pad_bot = max(48, int((y_bot - y_top) * 0.32))
                 y0 = max(0, y_top - pad_top)
@@ -392,7 +404,6 @@ def process_pdf_sheet(
                 bands.append((y0, y1))
                 i += 2
             else:
-                # Skip unpaired single trailing band (usually footer banner) when 2-staff grand staves were already found
                 if not bands:
                     y_top, y_bot = staves[i]
                     bands.append((max(0, y_top - 45), min(img_h, y_bot + 45)))
