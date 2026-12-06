@@ -3,8 +3,10 @@ layout: null
 ---
 {%- assign lessons = "" | split: "" -%}
 {%- for post in site.posts -%}
-  {%- if post.chapter and post.chapter != "home" and post.order != 1 -%}
-    {%- assign lessons = lessons | push: post -%}
+  {%- if post.chapter and post.chapter != "home" and post.order != 1 and post.lang == "vi" -%}
+    {%- unless post.url contains "Continuity_and_Uniform_Continuity" or post.url contains "Derivatives_and_Multivariable_Calculus" -%}
+      {%- assign lessons = lessons | push: post -%}
+    {%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
 [
