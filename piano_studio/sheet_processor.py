@@ -355,7 +355,7 @@ def process_pdf_sheet(
         gray = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2GRAY)
         dark = (gray < 225).astype(np.uint8)
         row_proj = dark.mean(axis=1)
-        staff_rows = np.where(row_proj > 0.35)[0]
+        staff_rows = np.where(row_proj > 0.45)[0]
         if staff_rows.size == 0:
             continue
 
