@@ -1,0 +1,38 @@
+<div class="piano-search-modal" id="piano-search-modal" role="dialog" aria-modal="true" aria-label="Tìm kiếm bài học Piano">
+  <div class="piano-search-dialog">
+    <div class="piano-search-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="text"
+        id="piano-search-input"
+        class="piano-search-input"
+        placeholder="Tìm bài hát, tác giả, giọng (C Major, Gm), kỹ thuật..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" id="piano-search-clear" class="piano-search-clear" hidden>Xóa</button>
+      <button type="button" id="piano-search-close" class="piano-search-close" aria-label="Đóng">Esc</button>
+    </div>
+
+    <div class="piano-search-filters" role="group" aria-label="Lọc theo chương">
+      <button type="button" class="piano-filter-pill active" data-chapter="all">Tất cả</button>
+      <button type="button" class="piano-filter-pill" data-chapter="00">Ch.0</button>
+      <button type="button" class="piano-filter-pill" data-chapter="01">Ch.1</button>
+      <button type="button" class="piano-filter-pill" data-chapter="02">Ch.2</button>
+      <button type="button" class="piano-filter-pill" data-chapter="03">Ch.3</button>
+      <button type="button" class="piano-filter-pill" data-chapter="04">Ch.4</button>
+      <button type="button" class="piano-filter-pill" data-chapter="05">Ch.5</button>
+    </div>
+
+    <div class="piano-search-results" id="piano-search-results"></div>
+
+    <div class="piano-search-footer">
+      <span>Gõ không dấu đều được (vd: <em>anh trang</em>, <em>thang tu</em>, <em>autumn</em>, <em>yiruma</em>)</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>Enter</kbd> mở · <kbd>Esc</kbd> đóng</span>
+    </div>
+  </div>
+</div>
+<script>window.PIANO_SEARCH_URL = {{ '/search.json' | relative_url | jsonify }};</script>

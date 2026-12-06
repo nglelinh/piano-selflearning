@@ -16,8 +16,16 @@
             <a href="{{ site.baseurl }}/" title="{% t home %}">{% if page.lang %}{{ site.t[page.lang].title }}{% else %}{{ site.title }}{% endif %}</a>
             <small>{{ site.tagline }}</small>
           </h3>
-          <!-- Header Actions: Language Toggle and GitHub Link -->
+          <!-- Header Actions: Search, Language Toggle and GitHub Link -->
           <div class="header-actions">
+            <button type="button" class="piano-search-trigger" data-open-piano-search title="Tìm bài học (phím / hoặc Ctrl+K)" aria-label="Tìm bài học">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span class="piano-search-label">Tìm bài</span>
+              <span class="piano-search-kbd">/</span>
+            </button>
             <div class="language-toggle">
               {% language_switch %}
             </div>
@@ -36,9 +44,12 @@
 
     <label for="sidebar-checkbox" class="sidebar-toggle"></label>
 
+    {% include piano-search-modal.html %}
+
     <script src='{{ site.baseurl }}/public/js/script.js'></script>
     <script src='{{ site.baseurl }}/public/js/multilang.js'></script>
     <script src='{{ site.baseurl }}/public/js/piano-course.js'></script>
+    <script src='{{ site.baseurl }}/public/js/piano-search.js' defer></script>
     {% if site.mezon_login.enabled %}<script src='{{ site.baseurl }}/public/js/mezon-login.js' defer></script>{% endif %}
   </body>
 </html>

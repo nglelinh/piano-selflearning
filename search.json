@@ -1,0 +1,22 @@
+---
+layout: null
+---
+{%- assign lessons = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- if post.chapter and post.chapter != "home" and post.order != 1 -%}
+    {%- assign lessons = lessons | push: post -%}
+  {%- endif -%}
+{%- endfor -%}
+[
+{%- for post in lessons %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "chapter": {{ post.chapter | append: "" | jsonify }},
+    "order": {{ post.order | default: 0 }},
+    "lang": {{ post.lang | default: "vi" | jsonify }},
+    "excerpt": {{ post.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify }},
+    "content": {{ post.content | strip_html | strip_newlines | truncate: 800 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]
