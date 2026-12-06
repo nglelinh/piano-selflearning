@@ -392,8 +392,10 @@ def process_pdf_sheet(
                 bands.append((y0, y1))
                 i += 2
             else:
-                y_top, y_bot = staves[i]
-                bands.append((max(0, y_top - 45), min(img_h, y_bot + 45)))
+                # Skip unpaired single trailing band (usually footer banner) when 2-staff grand staves were already found
+                if not bands:
+                    y_top, y_bot = staves[i]
+                    bands.append((max(0, y_top - 45), min(img_h, y_bot + 45)))
                 i += 1
 
         for y0, y1 in bands:
