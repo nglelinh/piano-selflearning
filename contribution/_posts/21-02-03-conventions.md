@@ -17,7 +17,7 @@ contents/
 │   └── chapter01/
 │       ├── _posts/
 │       │   ├── 21-01-07-01_00_Introduction.md
-│       │   ├── 21-01-07-01_01_optimization_problems.md
+│       │   ├── 26-12-05-01_02_ode_to_joy_c_major.md
 │       │   └── ...
 │       └── index.html
 └── vi/
@@ -60,20 +60,7 @@ lesson_type: required
 - **categories** must match the chapter directory name (e.g. `chapter18`).
 - **lesson_type** is `required` or `optional`.
 
-### 2.2. LaTeX
-
-- Write formulas using LaTeX syntax.
-- Use double dollar signs (`$$`) to mark math.
-
-```
-$$\theta x_1 + (1-\theta)x_2 \in C$$
-```
-
-renders as:
-
-$$\theta x_1 + (1-\theta)x_2 \in C$$
-
-### 2.3. Image Convention
+### 2.2. Image Convention
 
 - When inserting images in a post, use this format:
 
@@ -95,7 +82,7 @@ Alternatively, use markdown with the site image URL:
 ![Alt text]({{ site.imgurl }}/chapter_img/your-image.png)
 ```
 
-### 2.4 Hyperlink Convention
+### 2.3 Hyperlink Convention
 
 - For links to other posts in this site, use the `multilang_post_url` tag. Example:
 

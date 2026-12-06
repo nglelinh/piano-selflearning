@@ -34,7 +34,6 @@ We welcome contributions from the community! Whether you want to fix a typo, add
 - Follow the existing formatting conventions
 - Include examples where appropriate
 - Test all code snippets
-- Use proper LaTeX formatting for mathematical expressions
 
 ## Questions?
 

@@ -118,19 +118,6 @@ Home posts use `chapter: home` and an `order` field.
 3. Add lecture posts with matching `chapter`, `order`, and `categories`
 4. Posts auto-appear in sidebar via chapter index and in prev/next navigation via `order`
 
-## Math and LaTeX
-
-MathJax 3 is loaded in `_includes/head.html`. Use `$$...$$` for both inline and display math (not single `$`):
-
-```markdown
-Inline: $$f(x) = x^2$$
-
-Display block:
-$$
-\nabla f(x) = 0
-$$
-```
-
 ## Custom Plugins
 
 Located in `_plugins/`:
@@ -168,13 +155,6 @@ Push to `main`. GitHub Actions (`.github/workflows/jekyll.yml`) builds with Ruby
 Repository settings: **Settings > Pages > Source: GitHub Actions**.
 
 See `DEPLOYMENT.md` for details. Custom plugins require Actions-based deploy (not default GitHub Pages Jekyll build).
-
-## Lecture Writing Guidelines
-
-See `.cursor/rules/` when authoring course content:
-
-- `lecture-notes-rule.mdc` — Lecture structure, prose style, 1500–3000 words per lecture, objectives/prerequisites/examples/exercises format
-- `math-formula-rule.mdc` — LaTeX conventions; always use `$$` delimiters
 
 ## Related Docs
 

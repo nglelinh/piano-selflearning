@@ -108,7 +108,6 @@ categories:
 
 Your content here...
 
-Use LaTeX for formulas: $$f(x) = x^2$$
 ```
 
 ## 🌐 Bước 4: Cấu hình GitHub Pages
@@ -142,7 +141,6 @@ Trước khi deploy, kiểm tra:
 - [ ] GitHub Pages đã được cấu hình
 - [ ] Tất cả links hoạt động đúng
 - [ ] Images hiển thị đúng
-- [ ] Math formulas render đúng
 - [ ] Language switching hoạt động
 - [ ] Search hoạt động
 
@@ -182,12 +180,6 @@ Chỉnh sửa các file trong `public/js/`:
 2. Đảm bảo image file tồn tại trong `img/chapter_img/`
 3. Kiểm tra `imgurl` trong `_config.yml`
 
-### Math formulas không render
-
-1. Kiểm tra MathJax script trong `_includes/head.html`
-2. Sử dụng `$$...$$` cho inline math
-3. Sử dụng block format cho công thức phức tạp
-
 ### Search không hoạt động
 
 1. Kiểm tra `search-index.json` và `search-index-vi.json` được generate
@@ -199,7 +191,6 @@ Chỉnh sửa các file trong `public/js/`:
 - [Jekyll Documentation](https://jekyllrb.com/docs/)
 - [GitHub Pages Documentation](https://docs.github.com/en/pages)
 - [Markdown Guide](https://www.markdownguide.org/)
-- [MathJax Documentation](https://docs.mathjax.org/)
 
 ## 💬 Hỗ trợ
 
