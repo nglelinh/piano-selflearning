@@ -5,7 +5,7 @@
 <!-- Toggleable sidebar -->
 <div class="sidebar" id="sidebar">
   <div class="sidebar-item">
-    <p>{% if page.lang %}{{ site.t[page.lang].description }}{% else %}{{ site.description }}{% endif %}</p>
+    <p>{{ site.description }}</p>
   </div>
 
   <button type="button" class="sidebar-search-btn" data-open-piano-search aria-label="Tìm kiếm bài học">
@@ -47,35 +47,16 @@
     <!-- Nếu không có nội dung cho ngôn ngữ hiện tại, hiển thị thông báo -->
     {% if pages_list.size == 0 %}
       <div class="sidebar-nav-item" style="color: #999; font-style: italic;">
-        {% if current_lang == 'vi' %}
-          Nội dung tiếng Việt đang được cập nhật...
-        {% else %}
-          Content is being updated...
-        {% endif %}
+        Nội dung đang được cập nhật...
       </div>
-      
-      <!-- Hiển thị link chuyển sang ngôn ngữ có nội dung -->
-      {% assign other_lang = current_lang == 'en' ? 'vi' : 'en' %}
-      {% assign other_pages = site.pages | where: "lang", other_lang | sort: "chapter" %}
-      {% if other_pages.size > 0 %}
-        <div class="sidebar-nav-item">
-          <a href="{{ '/contents/' | append: other_lang | append: '/chapter00/' | absolute_url }}" style="color: #268bd2;">
-            {% if current_lang == 'vi' %}
-              → Xem nội dung tiếng Anh
-            {% else %}
-              → View Vietnamese content
-            {% endif %}
-          </a>
-        </div>
-      {% endif %}
     {% endif %}
     
-    <span class="sidebar-nav-item">Currently v{{ site.version }}</span>
+    <span class="sidebar-nav-item">Phiên bản v{{ site.version }}</span>
   </nav>
 
   <div class="sidebar-item">
     <p>
-      &copy; {{ site.time | date: '%Y' }}. All rights reserved.
+      &copy; {{ site.time | date: '%Y' }}. Bảo lưu mọi quyền.
     </p>
   </div>
 </div>

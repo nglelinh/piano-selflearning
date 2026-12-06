@@ -19,4 +19,4 @@ owner: Nguyen Le Linh
 
 ## Quy trình sản xuất bài học tự động (`piano_studio/`)
 
-Toàn bộ công cụ nhận diện khuông nhạc trực tiếp từ PDF gốc, tổng hợp âm thanh piano stereo 48kHz có pedal ngân & reverb, render video Split-Screen Full HD (75% & 100%) và sinh bài học Markdown 4 phần đã được đóng gói ngay trong thư mục [`piano_studio/`](https://github.com/nglelinh/piano-selflearning/tree/main/piano_studio) của kho lưu trữ.
+Toàn bộ công cụ nhận diện khuông nhạc trực tiếp từ PDF gốc, tổng hợp âm thanh piano stereo 48kHz có pedal ngân & reverb, render video Split-Screen Full HD (75% & 100%) và sinh bài học Markdown 4 phần đã được đóng gói ngay trong thư mục `piano_studio/` của kho mã nguồn.

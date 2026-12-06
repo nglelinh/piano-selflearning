@@ -2,14 +2,14 @@
 title:               "Piano Self-Learning"
 tagline:             "Tự học Piano qua từng tác phẩm"
 description:         "Khóa học tự học Piano theo từng tác phẩm — Sheet nhạc, video khuôn nhạc & bàn phím dán tên nốt C–B"
-url:                 https://nglelinh.github.io
-baseurl:             '/piano-selflearning'
-imgurl:              https://nglelinh.github.io/piano-selflearning/assets
+url:                 https://piano-selflearning.pages.dev
+baseurl:             ''
+imgurl:              https://piano-selflearning.pages.dev/assets
 paginate:            10
 permalink:           pretty
 
-# Multi-language support
-languages:           ["vi", "en"]
+# Vietnamese only (English version removed 2026-12-06)
+languages:           ["vi"]
 default_lang:        "vi"
 exclude_from_localization: ["javascript", "images", "css", "public", "assets"]
 parallel_localization: true
@@ -22,18 +22,8 @@ t:
     home: "Trang chủ"
     chapters: "Các chương"
     language: "Ngôn ngữ"
-    switch_language: "Switch to English"
     required: "Cốt lõi"
     optional: "Mở rộng"
-  en:
-    title: "Piano Self-Learning"
-    description: "Self-paced Piano course by repertoire — Sheet music, split-screen tutorial videos & C–B labeled keyboard"
-    home: "Home"
-    chapters: "Chapters"
-    language: "Language"
-    switch_language: "Chuyển sang tiếng Việt"
-    required: "Core"
-    optional: "Optional"
 
 # About/contact
 author:
@@ -68,6 +58,9 @@ exclude:
   - functions
   - tests
   - MEZON_LOGIN.md
+  - README.md
+  - AUTHORS.md
+  - LICENSE.md
   - "2026"
 
 # Custom vars
@@ -83,7 +76,7 @@ mezon_login:
   enabled: false
   auth_base: ""
   # Page gate (client-side, _includes/mezon-gate.html). Pages readable without login, matched on page.url;
-  # a trailing * matches a prefix (e.g. "/contents/en/free/*"). The login page is always public, home-page
+  # a trailing * matches a prefix (e.g. "/contents/vi/free/*"). The login page is always public, home-page
   # pagination follows "/", and a page can also set `mezon_public: true` in its front matter.
   public_paths: ["/", "/index.html", "/404.html"]
 

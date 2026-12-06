@@ -276,53 +276,6 @@ body {
   flex-shrink: 0;
 }
 
-.language-toggle {
-  display: flex;
-  align-items: center;
-}
-
-.language-toggle a,
-.language-switch {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--course-sans);
-  font-size: 0.84rem !important;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--course-text) !important;
-  background-color: var(--course-bg-subtle) !important;
-  border: 1px solid var(--course-border-strong) !important;
-  border-radius: 4px;
-  padding: 0.3rem 0.7rem !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.language-toggle a:hover,
-.language-switch:hover {
-  background-color: #ecece9 !important;
-  border-color: var(--course-sidebar-bg) !important;
-  color: #000000 !important;
-  transform: none !important;
-}
-
-.github-logo__wrapper {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
-}
-
-.github-logo__wrapper:hover {
-  opacity: 1;
-}
-
-.github-logo {
-  width: 28px !important;
-  height: 28px !important;
-}
-
 /* ── Dark Charcoal Sidebar (#202020, matching discrete-math) ──── */
 
 .sidebar {

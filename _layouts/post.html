@@ -8,12 +8,12 @@ layout: default
 </div>
 
 <!-- Back to Chapter Home Link -->
-{% if page.chapter %}
+{% if page.chapter and page.chapter != "home" %}
   {% assign chapter_path = page.lang | default: site.default_lang | append: "/chapter" | append: page.chapter | append: "/" %}
   {% assign chapter_url = "/contents/" | append: chapter_path %}
   <div style="margin-top: 24px; padding: 12px 16px; background-color: #f7f7f5; border-left: 4px solid #202020;">
     <a href="{{ site.baseurl }}{{ chapter_url }}" style="text-decoration: none; color: #1a1a1a; font-weight: 600;">
-      ← {% if page.lang == 'vi' %}Quay lại mục lục chương{% else %}Back to Chapter Home{% endif %}
+      ← Quay lại mục lục chương
     </a>
   </div>
 {% endif %}
@@ -32,7 +32,7 @@ layout: default
     {% for post in post_list %}
       {% if post.order == post_before %}
         <li>
-          <h2>{% if current_lang == 'vi' %}Bài trước{% else %}Previous Lesson{% endif %}</h2>
+          <h2>Bài trước</h2>
           <h3>
             <a href="{{ site.baseurl }}{{ post.url }}">
               {{ post.title }}
@@ -44,7 +44,7 @@ layout: default
     {% for post in post_list %}
       {% if post.order == post_after %}
         <li>
-          <h2>{% if current_lang == 'vi' %}Bài tiếp theo{% else %}Next Lesson{% endif %}</h2>
+          <h2>Bài tiếp theo</h2>
           <h3>
             <a href="{{ site.baseurl }}{{ post.url }}">
               {{ post.title }}

@@ -5,7 +5,7 @@ title: Home
 
 {% assign page_list = site.categories.home | sort: "order" %}
 {% for page in page_list %}
-    {% if page.order %}
+    {% if page.order and page.hidden != true %}
         <p>{{page.content}}</p>
     {% endif %}
 {% endfor %}

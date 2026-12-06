@@ -9,9 +9,9 @@
   {%- assign mezon_lang = page.lang | default: site.default_lang | default: "en" -%}
   <div class="mezon-login" id="mezon-login"
        data-auth-base="{{ mezon_cfg.auth_base }}"
-       data-label-login="{% if mezon_lang == 'vi' %}Đăng nhập bằng Mezon{% else %}Login with Mezon{% endif %}"
-       data-label-logout="{% if mezon_lang == 'vi' %}Đăng xuất{% else %}Log out{% endif %}"
-       data-label-error="{% if mezon_lang == 'vi' %}Đăng nhập Mezon chưa thành công. Vui lòng thử lại.{% else %}Mezon login failed. Please try again.{% endif %}">
+       data-label-login="Đăng nhập bằng Mezon"
+       data-label-logout="Đăng xuất"
+       data-label-error="Đăng nhập Mezon chưa thành công. Vui lòng thử lại.">
     <button type="button" class="mezon-login__button" data-mezon-action="login" hidden></button>
     <span class="mezon-login__user" hidden>
       <img class="mezon-login__avatar" alt="" width="24" height="24" hidden>

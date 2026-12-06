@@ -2,3 +2,5 @@
 # Old GitHub Pages address https://nglelinh.github.io/piano-selflearning/ -> same page at the domain root.
 /piano-selflearning/*  /:splat  301
 /piano-selflearning  /  301
+# English version removed 2026-12-06 (site is Vietnamese-only).
+/contents/en/*  /contents/vi/:splat  301
