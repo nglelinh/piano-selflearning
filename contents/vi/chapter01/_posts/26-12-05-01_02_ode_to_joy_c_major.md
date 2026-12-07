@@ -3,7 +3,6 @@ layout: post
 title: "01-02 Ode to Joy (Easy — C Major)"
 chapter: '01'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

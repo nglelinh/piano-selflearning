@@ -3,7 +3,6 @@ layout: post
 title: "02-05 Gia Đình Nhỏ, Hạnh Phúc To (Lead Sheet)"
 chapter: '02'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

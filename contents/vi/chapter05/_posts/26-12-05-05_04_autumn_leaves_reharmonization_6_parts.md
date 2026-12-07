@@ -3,7 +3,6 @@ layout: post
 title: "05-04 Autumn Leaves — Simple Reharmonization in 6 Parts"
 chapter: '05'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

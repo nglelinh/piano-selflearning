@@ -3,7 +3,6 @@ layout: post
 title: "02-02 Proud of You (C Major — Phương Thy)"
 chapter: '02'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

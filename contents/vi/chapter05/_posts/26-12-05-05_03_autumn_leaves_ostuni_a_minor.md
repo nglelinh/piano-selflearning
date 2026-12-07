@@ -3,7 +3,6 @@ layout: post
 title: "05-03 Autumn Leaves (Les Feuilles Mortes — D. Ostuni)"
 chapter: '05'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

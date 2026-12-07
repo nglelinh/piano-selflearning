@@ -3,7 +3,6 @@ layout: post
 title: "02-04 Ánh Trăng Nói Hộ Lòng Tôi (The Moon Represents My Heart)"
 chapter: '02'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

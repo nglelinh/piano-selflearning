@@ -3,7 +3,6 @@ layout: post
 title: "04-04 Song From A Secret Garden (C Minor)"
 chapter: '04'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

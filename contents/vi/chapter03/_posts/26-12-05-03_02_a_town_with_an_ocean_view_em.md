@@ -3,7 +3,6 @@ layout: post
 title: "03-02 A Town With An Ocean View (E Minor — Linh Nhi)"
 chapter: '03'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

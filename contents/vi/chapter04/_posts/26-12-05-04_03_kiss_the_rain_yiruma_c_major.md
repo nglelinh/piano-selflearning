@@ -3,7 +3,6 @@ layout: post
 title: "04-03 Kiss the Rain (Easy — C Major / Yiruma)"
 chapter: '04'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

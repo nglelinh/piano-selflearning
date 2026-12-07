@@ -3,7 +3,6 @@ layout: post
 title: "02-03 Beautiful in White (Easy — ThaiTV)"
 chapter: '02'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

@@ -3,7 +3,6 @@ layout: post
 title: "01-03 Autumn Leaves — Part 1 (Reeves Wong)"
 chapter: '01'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

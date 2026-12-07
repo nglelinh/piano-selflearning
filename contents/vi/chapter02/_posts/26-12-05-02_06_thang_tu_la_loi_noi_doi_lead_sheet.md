@@ -3,7 +3,6 @@ layout: post
 title: "02-06 Tháng Tư Là Lời Nói Dối Của Em (Lead Sheet)"
 chapter: '02'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

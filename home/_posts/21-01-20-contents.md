@@ -3,7 +3,6 @@ layout: post
 title: contents
 chapter: home
 order: 2
-owner: Nguyen Le Linh
 ---
 
 ## Khung chương trình (từ nhập môn đến độc tấu — 100% từ sheet nhạc gốc)

@@ -3,7 +3,6 @@ layout: post
 title: introduction
 order: 1
 chapter: home
-owner: Nguyen Le Linh
 ---
 
 # Piano Self-Learning

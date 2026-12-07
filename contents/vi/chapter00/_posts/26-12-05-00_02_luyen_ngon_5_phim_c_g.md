@@ -3,7 +3,6 @@ layout: post
 title: "00-02 Luyện ngón 5 phím C–G (8 ô nhịp)"
 chapter: '00'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter00

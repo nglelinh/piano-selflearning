@@ -3,7 +3,6 @@ layout: post
 title: "04-06 Remember (Yiruma — G Minor / G Major)"
 chapter: '04'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

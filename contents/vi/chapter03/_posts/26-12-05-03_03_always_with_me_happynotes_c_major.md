@@ -3,7 +3,6 @@ layout: post
 title: "03-03 Always With Me (Spirited Away — HappyNotes)"
 chapter: '03'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

@@ -3,7 +3,6 @@ layout: post
 title: "03-04 Futari No Kimochi (Inuyasha — ThaiTV)"
 chapter: '03'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

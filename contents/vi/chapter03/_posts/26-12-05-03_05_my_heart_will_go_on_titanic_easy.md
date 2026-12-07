@@ -3,7 +3,6 @@ layout: post
 title: "03-05 My Heart Will Go On (Titanic — Easy Piano)"
 chapter: '03'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

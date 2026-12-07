@@ -3,7 +3,6 @@ layout: post
 title: "04-09 I Like Chopin (Easy Piano — Gazebo)"
 chapter: '04'
 order: 9
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

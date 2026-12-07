@@ -3,7 +3,6 @@ layout: post
 title: "04-05 A Thousand Years (Bb Major — Ludy)"
 chapter: '04'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

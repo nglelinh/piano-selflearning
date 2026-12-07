@@ -3,7 +3,6 @@ layout: post
 title: "02-07 Chuyện Của Mùa Đông (Muzika Lead Sheet)"
 chapter: '02'
 order: 7
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

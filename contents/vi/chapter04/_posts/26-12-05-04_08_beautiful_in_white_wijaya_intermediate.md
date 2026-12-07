@@ -3,7 +3,6 @@ layout: post
 title: "04-08 Beautiful in White (Intermediate — Andrew Wijaya)"
 chapter: '04'
 order: 8
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

@@ -3,7 +3,6 @@ layout: post
 title: "04-02 Mariage d'Amour (Easy — Hùng Music)"
 chapter: '04'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

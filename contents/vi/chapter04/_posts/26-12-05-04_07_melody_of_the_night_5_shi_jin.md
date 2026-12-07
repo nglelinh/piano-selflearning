@@ -3,7 +3,6 @@ layout: post
 title: "04-07 Melody of the Night 5 (Shi Jin)"
 chapter: '04'
 order: 7
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

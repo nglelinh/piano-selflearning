@@ -25,10 +25,6 @@ t:
     required: "Cốt lõi"
     optional: "Mở rộng"
 
-# About/contact
-author:
-  name:              Nguyen Le Linh
-  email:             nglelinh@gmail.com
 
 # Gems
 plugins:

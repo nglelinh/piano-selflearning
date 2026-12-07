@@ -40,7 +40,6 @@ def generate_lesson_markdown(
         f'title: "{lesson_code} {score["title"]}"',
         f"chapter: '{ch_num}'",
         f"order: {order}",
-        "owner: Nguyen Le Linh",
         "lang: vi",
         "categories:",
         f"- chapter{ch_num}",
