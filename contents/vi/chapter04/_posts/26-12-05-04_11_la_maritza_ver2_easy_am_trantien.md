@@ -9,7 +9,7 @@ categories:
 lesson_type: required
 ---
 
-Bản nhạc Pháp hoài niệm **La Maritza (Dòng Sông Tuổi Nhỏ)** — sáng tác **Jean Renard**, bản **Ver. 2 Easy** của **Trần Tiến (Piano PP Books — PP Plus 5)** gồm **2 trang, 60 ô nhịp**, giọng **A Minor**, nhịp 4/4 (`♩ = 120`) với cấu trúc A – B – B – A mạch lạc, dễ thuộc và cực kỳ cuốn tay.
+Bản nhạc Pháp hoài niệm **La Maritza (Dòng Sông Tuổi Nhỏ)** — sáng tác **Jean Renard**, bản **Ver. 2 Easy** của **Trần Tiến (Piano PP Books — PP Plus 5)** gồm **2 trang, 59 ô nhịp**, giọng **A Minor**, nhịp 4/4 (`♩ = 120`) với cấu trúc A – B – B – A mạch lạc, dễ thuộc và cực kỳ cuốn tay.
 
 ## 1. Thông số kỹ thuật nhanh
 
