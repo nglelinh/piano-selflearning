@@ -9,7 +9,7 @@ categories:
 lesson_type: required
 ---
 
-Tình khúc bất hủ **Moon River** (*Breakfast at Tiffany's*, **Henry Mancini**, biên soạn **Madeline Stratford**) — 1 trang gọn gàng gồm **36 ô nhịp**, giọng **C Major**, nhịp Waltz **3/4** (`♩ = 80`), rất nhẹ tay để luyện cảm xúc ngân vang và điều tiết sắc thái.
+Tình khúc bất hủ **Moon River** (*Breakfast at Tiffany's*, **Henry Mancini**, biên soạn **Madeline Stratford**) — 1 trang gọn gàng gồm **37 ô nhịp**, giọng **C Major**, nhịp Waltz **3/4** (`♩ = 80`), rất nhẹ tay để luyện cảm xúc ngân vang và điều tiết sắc thái.
 
 ## 1. Thông số kỹ thuật nhanh
 
