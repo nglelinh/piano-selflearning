@@ -14,7 +14,7 @@ Bản nhạc bất hủ đón năm mới **Happy New Year** (**ABBA**, chuyển 
 ## 1. Thông số kỹ thuật nhanh
 
 <div class="piano-specs-grid">
-  <div class="piano-spec-item"><strong>Giọng (Key)</strong><span>C Major (không dấu hóa — có vài nốt hóa bất thường Bb, F#, G#, D#)</span></div>
+  <div class="piano-spec-item"><strong>Giọng (Key)</strong><span>C Major (không dấu hóa — có vài nốt hóa bất thường Bb, F#, G#, C#)</span></div>
   <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>4/4</span></div>
   <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 63 BPM (75%) · ♩ = 84 BPM (100%)</span></div>
   <div class="piano-spec-item"><strong>Trình độ</strong><span>Sơ trung cấp (Chương 2 · Ballad bất hủ có lời)</span></div>
@@ -53,10 +53,10 @@ Bản nhạc bất hủ đón năm mới **Happy New Year** (**ABBA**, chuyển 
 
 ## 4. Ghi chú luyện tập từng đoạn
 
-- **Đoạn Intro (ô 1–4):** Cả hai tay đều ở **khóa Sol**. Tay trái giữ hợp âm tròn 4 phách (`C → G/D → Am7/C → G/B`), tay phải đánh nhẹ 3 nốt đối đáp ở phách 2–3–4 (`C5–D5–C5`, `B4–D5–B4`, `A4–D5–A4`, `B4–D5–B4`). Chú ý ký hiệu **đổi sang khóa Fa** ở cuối ô 4.
+- **Đoạn Intro (ô 1–4):** Cả hai tay đều ở **khóa Sol**. Tay trái giữ hợp âm tròn 4 phách (`C → Em/B → Dm/A → G`), tay phải đánh nhẹ 3 nốt đối đáp ở phách 2–3–4 (`C5–D5–C5`, `B4–D5–B4`, `A4–D5–A4`, `B4–D5–B4`). Chú ý ký hiệu **đổi sang khóa Fa** ở cuối ô 4.
 - **Đoạn A – Verse 1 & 2 (ô 5–23):** Tay trái giữ mẫu rải 3 nốt rất đều (`nốt đen – nốt đen – nốt trắng`, số ngón `5 – 3 – 1`). Lưu ý hai điểm màu sắc đặc biệt: nốt **Bb3** ở ô 14 (hợp âm `C7`) và nốt **F#3** ở ô 22 (hợp âm `D` dẫn về `G`).
-- **Đoạn B – Điệp khúc *"Happy New Year"* (ô 24–37):** Điểm nhấn là cụm 4 nốt móc đơn đi lên `G4–A4–B4–E5` (số ngón `1–2–3–5`) ở phách 3–4 của ô 24 và ô 25. Ở ô 26 (*"May we all"*), chú ý cặp dấu thăng **F#4 – G#4** tay phải đi cùng **G#3** tay trái (`E7`), và nốt **D#3** ở ô 30 (`D#dim7`).
-- **Đoạn Kết – Outro (ô 38–43):** Chạy nhẹ câu `A4–G4–F4–E4–C4` ở ô 38, sau đó tay trái quay lại **khóa Sol** lặp đúng 4 ô Intro nhẹ dần và kết bằng hợp âm Đô trưởng (`C3–E3–G3` + `C4`) ở ô 43.
+- **Đoạn B – Điệp khúc *"Happy New Year"* (ô 24–37):** Điểm nhấn là cụm 4 nốt móc đơn đi lên `E4–F4–G4–D5` (ô 24) và `E4–F4–G4–C5` (ô 25) (số ngón `1–2–3–5`) ở phách 3–4 của ô 24 và ô 25. Ở ô 26 (*"May we all"*), chú ý cặp dấu thăng **F#4 – G#4** tay phải đi cùng **G#3** tay trái (`E7`), và nốt **C#3** ở ô 30 (`A/C#`).
+- **Đoạn Kết – Outro (ô 38–43):** Chạy nhẹ câu `F4–E4–D4–C4` ở ô 38, sau đó tay trái quay lại **khóa Sol** lặp đúng 4 ô Intro nhẹ dần và kết bằng hợp âm Đô trưởng (`C3–E3–G3` + `C4`) ở ô 43.
 
 > **Lỗi hay gặp cần tránh:** Ở ô 24–25 và ô 32–36, nhiều bạn hay vào sớm cụm 4 nốt móc đơn sau nốt nối dài. Hãy đếm rõ **"1 – 2 – (3-và-4-và)"** ở tốc độ 75% trước khi ghép pedal, và luôn nhấc pedal sạch khi đổi hợp âm mỗi ô nhịp.
 
