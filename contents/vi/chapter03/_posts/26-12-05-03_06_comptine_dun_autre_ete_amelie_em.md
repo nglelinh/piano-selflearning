@@ -54,7 +54,7 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 ## 4. Ghi chú luyện tập từng đoạn
 
 <div class="piano-practice-callout">
-  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Chìa khóa để chơi hay bài này là **tay trái phải chạy thật đều như chiếc đồng hồ** (`Em – G – Bm – D`, chú ý nốt **`F#`** ở `Bm` và `D`). Khi vào hai đoạn chạy móc kép (ô 21–28 và ô 45–52), hãy tập chậm 75% (68 BPM) để các ngón tay phải thả lỏng, không gồng cổ tay.
+  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Cách để chơi hay bài này là **tay trái phải chạy thật đều như chiếc đồng hồ** (`Em – G – Bm – D`, chú ý nốt **`F#`** ở `Bm` và `D`). Khi vào hai đoạn chạy móc kép (ô 21–28 và ô 45–52), hãy tập chậm 75% (68 BPM) để các ngón tay phải thả lỏng, không gồng cổ tay.
 </div>
 
 - **Trang 1 (Ô 1–12) — Mở đầu Ostinato & Chủ đề A (Ô 1–12):** 4 ô tay trái độc tấu mở không gian, sau đó tay phải vào giai điệu chủ đề giàu chất tự sự.

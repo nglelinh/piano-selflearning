@@ -53,7 +53,7 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 ## 4. Ghi chú luyện tập từng đoạn
 
 <div class="piano-practice-callout">
-  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Lưu ý hai điểm then chốt: ở dòng 4 trang 1 có ghi chú *Jouer à l'octave au dessus...* (chơi cao hơn 1 quãng 8 cho âm sắc bay bổng), và từ ô 72 (**Final** trang 3) bài chuyển hóa biểu sang **D Major (`F#`, `C#`)** đánh mạnh (`ff`) — nhớ chuẩn bị trước 2 phím đen `F#` và `C#`.
+  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Lưu ý hai điểm chính: ở dòng 4 trang 1 có ghi chú *Jouer à l'octave au dessus...* (chơi cao hơn 1 quãng 8 cho âm sắc bay bổng), và từ ô 72 (**Final** trang 3) bài chuyển hóa biểu sang **D Major (`F#`, `C#`)** đánh mạnh (`ff`) — nhớ chuẩn bị trước 2 phím đen `F#` và `C#`.
 </div>
 
 - **Trang 1 (Ô 1–9) — Intro sáo huyền thoại (Ô 1–9):** Giai điệu mở đầu nhẹ nhàng (`p`) trên nền rải `Dm – C – Bb – C`.
