@@ -97,6 +97,10 @@
 .piano-video-tabs video:fullscreen,
 .piano-video-pane video:fullscreen,
 .piano-video-single video:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  transform: none !important;
+  z-index: 999999 !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -112,6 +116,10 @@
 .piano-video-tabs video:-webkit-full-screen,
 .piano-video-pane video:-webkit-full-screen,
 .piano-video-single video:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  transform: none !important;
+  z-index: 999999 !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;

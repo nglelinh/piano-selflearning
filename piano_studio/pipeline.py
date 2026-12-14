@@ -53,6 +53,7 @@ def run_pipeline(
             measures_per_system=measures_per_system,
             system_measure_counts=score.get("system_measure_counts"),
             staves_per_system=int(score.get("staves_per_system", 2)),
+            system_measure_x_ranges=score.get("system_measure_x_ranges"),
         )
     else:
         png_paths, system_crops = engrave_json_sheet(

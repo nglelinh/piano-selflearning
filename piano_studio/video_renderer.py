@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -241,8 +242,16 @@ def render_split_screen_video(
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
     bpm = float(score.get("bpm", 84)) * tempo_ratio
     sec_per_beat = 60.0 / bpm
-    beats_per_m = int(score.get("time_signature", "4/4").split("/")[0])
-    n_measures = len(score["measures"])
+    measures = score["measures"]
+    n_measures = len(measures)
+    ts_beats = int(score.get("time_signature", "4/4").split("/")[0])
+    default_beats = float(score.get("beats_per_measure", ts_beats))
+    measure_beats = [float(m.get("beats", default_beats)) for m in measures]
+    measure_start_beats: list[float] = []
+    acc_beats = 0.0
+    for mb in measure_beats:
+        measure_start_beats.append(acc_beats)
+        acc_beats += mb
 
     font_title = _load_font(24, bold=True)
     font_meta = _load_font(18, bold=False)
@@ -294,9 +303,14 @@ def render_split_screen_video(
             if beat_pos < 0:
                 m_idx = 0
                 beat_in_m = 0.0
+                m_beats = measure_beats[0] if measure_beats else default_beats
             else:
-                m_idx = min(n_measures - 1, int(beat_pos // beats_per_m))
-                beat_in_m = min(float(beats_per_m), beat_pos - m_idx * beats_per_m)
+                m_idx = min(
+                    n_measures - 1,
+                    max(0, bisect.bisect_right(measure_start_beats, beat_pos) - 1),
+                )
+                m_beats = measure_beats[m_idx]
+                beat_in_m = min(m_beats, beat_pos - measure_start_beats[m_idx])
 
             sys_i = measure_to_sys.get(m_idx, 0)
             stage_img, m_x_map, (cursor_y0, cursor_y1) = stages[sys_i]
@@ -307,7 +321,7 @@ def render_split_screen_video(
             # Draw moving translucent green beat cursor on top half
             if beat_pos >= 0 and m_idx in m_x_map:
                 mx0, mx1 = m_x_map[m_idx]
-                frac = max(0.0, min(1.0, beat_in_m / beats_per_m))
+                frac = max(0.0, min(1.0, beat_in_m / max(1e-6, m_beats)))
                 cx = int(round(mx0 + frac * (mx1 - mx0)))
                 overlay = Image.new("RGBA", (WIDTH, KEYBOARD_TOP), (0, 0, 0, 0))
                 od = ImageDraw.Draw(overlay)
