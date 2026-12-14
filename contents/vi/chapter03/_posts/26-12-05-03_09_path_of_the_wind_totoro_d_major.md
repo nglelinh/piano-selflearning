@@ -18,7 +18,7 @@ Giai điệu huyền bí và trong trẻo **Path of the Wind (Kaze no Toorimichi
   <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>4/4</span></div>
   <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 54 BPM (75%) · ♩ = 72 BPM (100%)</span></div>
   <div class="piano-spec-item"><strong>Trình độ</strong><span>Sơ trung cấp (Chương 3 · Nhạc phim Studio Ghibli)</span></div>
-  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Đọc giai điệu 1 khuông giọng 2 dấu thăng (F#, C#), chạy móc đơn và móc kép mượt mà đặc trưng nhạc Joe Hisaishi</span></div>
+  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Đọc giai điệu 1 khuông giọng 2 dấu thăng (F#, C#), chạy móc đơn và móc kép mượt mà kết hợp tay trái rải hợp âm móc đơn 1–5–8–10 (Em – F#m – G – Bm – D – A) đặc trưng nhạc Joe Hisaishi</span></div>
 </div>
 
 ## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
@@ -54,13 +54,13 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Nhớ luôn nâng hai phím đen `F#` và `C#` xuyên suốt bài; ở ô 14 có dấu hóa bất thường `A#` và `G#` tạo màu chuyển giọng thoáng qua trước khi quay về chủ đề chính.
 </div>
 
-- **Ô 1–11 — Chủ đề chính A (Vòng B Minor) (Ô 1–11):** Giai điệu bước nhảy quãng 4–5 nhẹ nhàng, giữ đều móc đơn như làn gió.
+- **Ô 1–11 — Chủ đề chính A (Vòng B Minor) (Ô 1–11):** Giai điệu bước nhảy quãng 4–5 nhẹ nhàng trên nền tay trái rải hợp âm móc đơn `1–5–8–10` (`Em → F#m → Gmaj7 → Bm`), giữ đều nhịp như làn gió.
 - **Ô 12–17 — Đoạn phát triển B (Ô 12–17):** Đẩy lên quãng cao `F#5–E5`, chú ý nốt `A#` ở ô 14.
 - **Ô 18–34 — Tái hiện & Lắng dần (Ô 18–34):** Lặp lại chủ đề chính mềm mại rồi ngân kết ở ô 30.
 
 ### Quy trình tập từng tay trước khi ghép
 
 1. **Bước 1 — Đọc & tập riêng tay phải (75% · 54 BPM):** Chơi đúng số ngón, chú ý ngân đủ trường độ và giữ cổ tay thả lỏng.
-2. **Bước 2 — Tập riêng tay trái (54 BPM):** Đảm bảo chuyển vị trí hợp âm/bass gọn gàng, không bị khựng ở vạch nhịp.
+2. **Bước 2 — Tập riêng tay trái (54 BPM):** Giữ đều mẫu rải móc đơn `1–5–8–10` (`Em – F#m – Gmaj7 – Bm – D – A`), chuyển thế tay mượt mà không bị khựng ở vạch nhịp.
 3. **Bước 3 — Ghép hai tay từng 4 ô nhịp:** Bật **Bản tập chậm (75%)** để kiểm tra điểm rơi phách 1 và phách 3.
 4. **Bước 4 — Hoàn thiện tốc độ chuẩn (72 BPM):** Chỉ tăng lên 100% khi đã chơi liền mạch trọn bài 3 lần không vấp.
