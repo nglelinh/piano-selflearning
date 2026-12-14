@@ -87,9 +87,6 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: min(75vh, 680px);
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
   display: block;
   margin: 0 auto;
   border-radius: 8px;
@@ -97,14 +94,38 @@
   background: #111111;
 }
 
+.piano-video-tabs video:fullscreen,
+.piano-video-pane video:fullscreen,
+.piano-video-single video:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  background: #000000 !important;
+}
+
+.piano-video-tabs video:-webkit-full-screen,
+.piano-video-pane video:-webkit-full-screen,
+.piano-video-single video:-webkit-full-screen {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  background: #000000 !important;
+}
+
 /* Responsive sizing for standard laptops and tablets */
 @media (max-width: 1024px) {
-  .piano-video-tabs video,
-  .piano-video-pane video,
-  .piano-video-single video {
-    max-height: 70vh;
-  }
-
   .piano-tab-btn {
     flex: 1 1 auto;
     text-align: center;
