@@ -3818,6 +3818,27 @@
           "finger": 5
         }
       ]
+    },
+    {
+      "chord": "",
+      "pedal": false,
+      "pedal_mark": false,
+      "rh": [],
+      "lh": []
+    },
+    {
+      "chord": "",
+      "pedal": false,
+      "pedal_mark": false,
+      "rh": [],
+      "lh": []
+    },
+    {
+      "chord": "",
+      "pedal": false,
+      "pedal_mark": false,
+      "rh": [],
+      "lh": []
     }
   ]
 }
