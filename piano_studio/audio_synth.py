@@ -158,44 +158,74 @@ def render_score_audio(
     n_total = int(math.ceil(total_s * SAMPLE_RATE))
     stereo = np.zeros((n_total, 2), dtype=np.float64)
     events: list[dict[str, Any]] = []
+    note_records: list[dict[str, Any]] = []
 
-    for m_idx, measure in enumerate(measures):
-        m_beat_offset = measure_start_beats[m_idx]
-        sustain = bool(measure.get("pedal", True))
-        for hand_key in ("rh", "lh"):
+    for hand_key in ("rh", "lh"):
+        open_ties: dict[int, dict[str, Any]] = {}
+        for m_idx, measure in enumerate(measures):
+            m_beat_offset = measure_start_beats[m_idx]
+            sustain = bool(measure.get("pedal", True))
             for item in measure.get(hand_key, []):
                 beat = float(item["beat"])
                 dur_beats = float(item["dur"])
                 vel = float(item.get("vel", 0.78 if hand_key == "rh" else 0.62))
                 notes = item["notes"] if isinstance(item["notes"], list) else [item["notes"]]
+                is_tie_start = bool(item.get("tie_start", False) or item.get("tie", False))
+                is_tie_end = bool(item.get("tie_end", False))
 
                 start_s = lead_in_s + (m_beat_offset + beat) * sec_per_beat
-                dur_s = dur_beats * sec_per_beat
-                start_idx = int(start_s * SAMPLE_RATE)
+                end_s = start_s + dur_beats * sec_per_beat
 
                 for n in notes:
                     midi = note_to_midi(n)
-                    tone = _synth_piano_note(midi, dur_s, velocity=vel, sustain=sustain)
-                    end_idx = min(n_total, start_idx + len(tone))
-                    if end_idx > start_idx:
-                        # Subtle stereo keyboard spread: C2 -> left, C7 -> right
-                        pan = np.clip((midi - 36) / 60.0, 0.0, 1.0)
-                        gain_l = math.cos(pan * math.pi * 0.5) * 0.85 + 0.15
-                        gain_r = math.sin(pan * math.pi * 0.5) * 0.85 + 0.15
-                        seg = tone[: end_idx - start_idx]
-                        stereo[start_idx:end_idx, 0] += seg * gain_l
-                        stereo[start_idx:end_idx, 1] += seg * gain_r
-
-                    events.append(
-                        {
+                    if is_tie_end and midi in open_ties:
+                        prev = open_ties[midi]
+                        prev["end_s"] = max(prev["end_s"], end_s)
+                        prev["dur_s"] = prev["end_s"] - prev["start_s"]
+                        if not is_tie_start:
+                            del open_ties[midi]
+                    else:
+                        rec = {
                             "midi": midi,
                             "start_s": start_s,
-                            "end_s": start_s + dur_s,
+                            "end_s": end_s,
+                            "dur_s": end_s - start_s,
+                            "vel": vel,
+                            "sustain": sustain,
                             "hand": hand_key,
                             "measure_idx": m_idx,
                             "beat": beat,
                         }
-                    )
+                        note_records.append(rec)
+                        if is_tie_start:
+                            open_ties[midi] = rec
+
+    for rec in note_records:
+        midi = rec["midi"]
+        start_s = rec["start_s"]
+        dur_s = rec["dur_s"]
+        start_idx = int(start_s * SAMPLE_RATE)
+        tone = _synth_piano_note(midi, dur_s, velocity=rec["vel"], sustain=rec["sustain"])
+        end_idx = min(n_total, start_idx + len(tone))
+        if end_idx > start_idx:
+            # Subtle stereo keyboard spread: C2 -> left, C7 -> right
+            pan = np.clip((midi - 36) / 60.0, 0.0, 1.0)
+            gain_l = math.cos(pan * math.pi * 0.5) * 0.85 + 0.15
+            gain_r = math.sin(pan * math.pi * 0.5) * 0.85 + 0.15
+            seg = tone[: end_idx - start_idx]
+            stereo[start_idx:end_idx, 0] += seg * gain_l
+            stereo[start_idx:end_idx, 1] += seg * gain_r
+
+        events.append(
+            {
+                "midi": midi,
+                "start_s": start_s,
+                "end_s": rec["end_s"],
+                "hand": rec["hand"],
+                "measure_idx": rec["measure_idx"],
+                "beat": rec["beat"],
+            }
+        )
 
     stereo = _apply_stereo_reverb(stereo, wet=0.18)
 
