@@ -37,6 +37,7 @@
 /* Split-screen 16:9 video player & speed switcher */
 .piano-video-tabs {
   margin: 1rem 0 1.75rem;
+  max-width: 100%;
 }
 
 .piano-tab-bar {
@@ -55,6 +56,7 @@
   font-family: var(--course-sans, sans-serif);
   font-size: 0.88rem;
   font-weight: 600;
+  min-height: 40px;
   padding: 7px 14px;
   border-radius: 6px;
   cursor: pointer;
@@ -79,14 +81,34 @@
   display: block;
 }
 
+.piano-video-tabs video,
 .piano-video-pane video,
 .piano-video-single video {
   width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(75vh, 680px);
   aspect-ratio: 16 / 9;
+  object-fit: contain;
   display: block;
+  margin: 0 auto;
   border-radius: 8px;
   border: 1px solid var(--course-border, #e5e5e5);
   background: #111111;
+}
+
+/* Responsive sizing for standard laptops and tablets */
+@media (max-width: 1024px) {
+  .piano-video-tabs video,
+  .piano-video-pane video,
+  .piano-video-single video {
+    max-height: 70vh;
+  }
+
+  .piano-tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
 }
 
 .piano-iframe-wrap {

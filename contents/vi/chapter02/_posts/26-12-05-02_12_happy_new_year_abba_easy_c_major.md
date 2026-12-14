@@ -21,34 +21,38 @@ Bản nhạc bất hủ đón năm mới **Happy New Year** (**ABBA**, chuyển 
   <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Đổi khóa Sol sang khóa Fa sau 4 ô Intro, tay trái rải 3 nốt 1–5–8 đều đặn, chạy lướt 4 nốt móc đơn mượt mà ở điệp khúc và đoạn kết</span></div>
 </div>
 
-## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
+## 2. Video hướng dẫn Split-Screen
 
-<div class="piano-video-tabs" data-video-group="happy-new-year-abba-easy-c-major">
-  <div class="piano-tab-bar" role="tablist">
-    <button type="button" class="piano-tab-btn is-active" data-target="happy-new-year-abba-easy-c-major-75">Tập chậm 75% (♩ = 63)</button>
-    <button type="button" class="piano-tab-btn" data-target="happy-new-year-abba-easy-c-major-100">Tốc độ chuẩn 100% (♩ = 84)</button>
+Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo phách và dòng xem trước; nửa dưới là bàn phím 61 phím góc nhìn thẳng trên xuống có dán nhãn `C–B` và highlight màu phân biệt **Tay phải (xanh dương)** / **Tay trái (xanh tím)**.
+
+<div class="piano-video-tabs" data-video-group="happy_new_year_abba_easy_c_major">
+  <div class="piano-tab-bar">
+    <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('happy_new_year_abba_easy_c_major', 'slow', this)">Bản tập chậm — 75% (63 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('happy_new_year_abba_easy_c_major', 'full', this)">Bản chuẩn — 100% (84 BPM)</button>
   </div>
-  <div class="piano-tab-panel is-active" id="happy-new-year-abba-easy-c-major-75">
-    <video controls playsinline preload="metadata" class="piano-video-player">
-      <source src="{{ site.baseurl }}/assets/videos/happy-new-year-abba-easy-c-major-75.mp4" type="video/mp4">
-    </video>
+  <div class="piano-video-pane active" id="happy_new_year_abba_easy_c_major-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/happy-new-year-abba-easy-c-major-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
-  <div class="piano-tab-panel" id="happy-new-year-abba-easy-c-major-100">
-    <video controls playsinline preload="metadata" class="piano-video-player">
-      <source src="{{ site.baseurl }}/assets/videos/happy-new-year-abba-easy-c-major-100.mp4" type="video/mp4">
-    </video>
+  <div class="piano-video-pane" id="happy_new_year_abba_easy_c_major-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/happy-new-year-abba-easy-c-major-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
 ## 3. Sheet nhạc đọc trực tiếp & tải PDF
 
-<p class="piano-sheet-actions">
-  <a class="piano-btn" href="{{ site.baseurl }}/assets/sheets/happy-new-year-abba-easy-c-major.pdf" download>Tải bản nhạc PDF (2 trang — có lời & số ngón)</a>
-</p>
+<div class="piano-sheet-actions">
+  <a class="piano-download-btn" href="{{ '/assets/sheets/happy-new-year-abba-easy-c-major.pdf' | relative_url }}" download>Tải file PDF để in (Happy New Year — ABBA.pdf)</a>
+</div>
 
-<div class="piano-sheet-gallery">
-  <img src="{{ site.baseurl }}/assets/sheets/happy-new-year-abba-easy-c-major-p1.png" alt="Happy New Year ABBA Easy Piano - Trang 1" loading="lazy">
-  <img src="{{ site.baseurl }}/assets/sheets/happy-new-year-abba-easy-c-major-p2.png" alt="Happy New Year ABBA Easy Piano - Trang 2" loading="lazy">
+<div class="piano-sheet-viewer">
+  <figure class="piano-sheet-page">
+    <img src="{{ '/assets/sheets/happy-new-year-abba-easy-c-major-p1.png' | relative_url }}" alt="Happy New Year ABBA Easy Piano — Trang 1" loading="lazy">
+    <figcaption>Trang 1 / 2</figcaption>
+  </figure>
+  <figure class="piano-sheet-page">
+    <img src="{{ '/assets/sheets/happy-new-year-abba-easy-c-major-p2.png' | relative_url }}" alt="Happy New Year ABBA Easy Piano — Trang 2" loading="lazy">
+    <figcaption>Trang 2 / 2</figcaption>
+  </figure>
 </div>
 
 ## 4. Ghi chú luyện tập từng đoạn
