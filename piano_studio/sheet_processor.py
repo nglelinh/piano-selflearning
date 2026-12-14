@@ -194,6 +194,25 @@ def _draw_grand_staff_system(
                         c.setFillColorRGB(0.08, 0.08, 0.08)
                         c.circle(nx + 6.0, ny + 0.8, 1.2, stroke=0, fill=1)
 
+                    # Tie arcs
+                    tie_dir = -1.0 if is_treble else 1.0
+                    if item.get("tie_start") or item.get("tie"):
+                        tx0 = nx + 4.5
+                        tx1 = mx1 + 1.5
+                        ty0 = ny + tie_dir * 3.2
+                        tym = ny + tie_dir * 8.5
+                        c.setStrokeColorRGB(0.08, 0.08, 0.08)
+                        c.setLineWidth(0.9)
+                        c.bezier(tx0, ty0, tx0 + (tx1 - tx0) * 0.3, tym, tx0 + (tx1 - tx0) * 0.7, tym, tx1, ty0)
+                    if item.get("tie_end"):
+                        tx0 = mx0 - 1.5
+                        tx1 = nx - 4.5
+                        ty0 = ny + tie_dir * 3.2
+                        tym = ny + tie_dir * 8.5
+                        c.setStrokeColorRGB(0.08, 0.08, 0.08)
+                        c.setLineWidth(0.9)
+                        c.bezier(tx0, ty0, tx0 + (tx1 - tx0) * 0.3, tym, tx0 + (tx1 - tx0) * 0.7, tym, tx1, ty0)
+
                 # Stem (skip for whole notes)
                 if dur < 3.8 and ys:
                     y_min, y_max = min(ys), max(ys)
