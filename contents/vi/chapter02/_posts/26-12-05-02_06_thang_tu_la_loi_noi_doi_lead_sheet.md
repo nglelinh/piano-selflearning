@@ -9,7 +9,7 @@ categories:
 lesson_type: required
 ---
 
-Bản Lead Sheet 1 trang trọn vẹn **Tháng Tư Là Lời Nói Dối Của Em** (phiên bản **Hà Anh Tuấn**) dựng trực tiếp từ sheet gốc bạn gửi — đầy đủ Intro (`FΔ – Fdim7 – C/E – A7`), Đoạn A, Điệp khúc B và Kết.
+Bản Lead Sheet 1 trang trọn vẹn **Tháng Tư Là Lời Nói Dối Của Em** (phiên bản **Hà Anh Tuấn**) dựng trực tiếp từ sheet gốc 12 dòng — đầy đủ Intro (`FΔ – Fdim7 – C/E – A7/A/C#` + vòng móc 16th `Dm7 – C/E – FΔ – G7/G7b9`), Đoạn A, Điệp khúc B và Kết.
 
 ## 1. Thông số kỹ thuật nhanh
 
@@ -18,7 +18,7 @@ Bản Lead Sheet 1 trang trọn vẹn **Tháng Tư Là Lời Nói Dối Của Em
   <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>4/4</span></div>
   <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 54 BPM (75%) · ♩ = 72 BPM (100%)</span></div>
   <div class="piano-spec-item"><strong>Trình độ</strong><span>Sơ trung cấp (Chương 2)</span></div>
-  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Đọc Lead Sheet viết tay với hợp âm màu Jazz-Pop (FΔ, Fdim7, C/E, A7, Dm7, G9, Am9, Em7), ghép tay trái rải 4 nốt đen theo đúng ký hiệu hợp âm</span></div>
+  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Đọc Lead Sheet viết tay với hợp âm màu Jazz-Pop (FΔ, Fdim7, C/E, A7, A/C#, Dm7, G7b9, G9, Am9, Em7), ghép tay trái rải nốt đen theo đúng ký hiệu hợp âm kể cả ô đổi 2 hợp âm</span></div>
 </div>
 
 ## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
@@ -51,12 +51,13 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 ## 4. Ghi chú luyện tập từng đoạn
 
 <div class="piano-practice-callout">
-  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Bản gốc sử dụng nhiều **hợp âm màu mở rộng** (`FΔ = Fmaj7`, `G9`, `Am9`, `Em7`, `Fdim7`): tay trái ưu tiên giữ gọn khung `1–5–7/8–5` để tạo màu ấm hiện đại mà vẫn dễ ghép hai tay.
+  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Bản gốc có ô nhịp **lấy đà (pickup)** ở đầu Dòng 1 và Dòng 6, cùng nhiều ô đổi **2 hợp âm trong 1 ô nhịp** (`FΔ – G9`, `A7 – A/C#`, `G7 – G7b9`, `Em7 – Am7`, `C – C7`): tay trái chia đều 2 phách mỗi hợp âm (`1–5`) để chuyển mượt không khựng vạch nhịp.
 </div>
 
-- **Intro — FΔ – Fdim7 – C/E – A7 – Dm7 – G7 (Dòng 1–3) (Ô 1–12):** Khúc dạo đầu đặc trưng với bước chuyển màu `FΔ → Fdim7 → C/E`.
-- **Đoạn A — Phiên khúc tự sự (Dòng 4–7) (Ô 13–28):** Vòng `FΔ – G9 – Em7 – Am9` nhẹ nhàng, giữ nhịp 4/4 tự nhiên.
-- **Đoạn B & End — Điệp khúc & Kết (Dòng 8–11) (Ô 29–44):** Vươn cao trào trên `F9 – G9 – C – C7` rồi lắng dịu về `Am`.
+- **Intro — Dòng 1–3 (Lấy đà + Ô 1–8):** 4 ô đầu với bước chuyển màu `FΔ → Fdim7 → C/E → A7 – A/C#`, nối tiếp 4 ô rải móc kép 16th `Dm7 – C/E – FΔ – G7/G7b9`.
+- **Đoạn A — Phiên khúc tự sự (Dòng 4–7) (Ô 9–24 (kèm lấy đà Dòng 6)):** Vòng `FΔ – G9 – Em7 – Am9` và đảo về `C – C7 – F9 – G9`, giữ nhịp 4/4 tự nhiên qua ô lấy đà ở Dòng 6.
+- **Đoạn B — Điệp khúc (Dòng 8–10) (Ô 25–34):** Cao trào trên `Am – A → F9 – G9 → Em7 – Am9 → C – C7`, vươn tới nốt `A5` ngân dài ở Dòng 10.
+- **End — Kết bài (Dòng 11–12) (Ô 35–42):** Lặp lại mô-típ kết `FΔ – G9 – Em7 – Am9 – C – C7` rồi lắng dịu về `Am – A`.
 
 ### Quy trình tập từng tay trước khi ghép
 
