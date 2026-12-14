@@ -53,13 +53,13 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 ## 4. Ghi chú luyện tập từng đoạn
 
 <div class="piano-practice-callout">
-  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Giọng Sol thứ có **2 dấu giáng (`Bb`, `Eb`)** xuyên suốt bài và xuất hiện **`F#`** ở các ô `D` / `D7` (ô 11, 32). Chú ý đoạn **8va từ ô 19 đến ô 25**: tay phải nâng lên cao hơn 1 quãng 8 rồi trở về vị trí bình thường ở ô 26.
+  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Giọng Sol thứ có **2 dấu giáng (`Bb`, `Eb`)** xuyên suốt bài, có ô nhịp chuyển **`2/4` ở ô 5** rồi trở lại `3/4` ở ô 6. Chú ý dấu bình **`E♮`** ở ô 16 (và `E♮6` trong đoạn `8va` ô 23), nét bass đi lên **`D3–E♮3–F#3`** ở ô 32 (`D7`), và đoạn **`8va` từ ô 19 đến ô 25**: tay phải nâng lên cao hơn 1 quãng 8 rồi trở về vị trí bình thường ở ô 26.
 </div>
 
-- **Intro & Chủ đề A1 (Ô 1–11) (Ô 1–11):** Mở đầu bằng mô-típ lặp `G5–G5–G5–A5–G5–F5` rơi mượt qua `Gm – Cm – F – Bb – D`.
-- **Chủ đề A2 & Đoạn 8va bay bổng (Ô 12–25) (Ô 12–25):** Chuyển sang mô-típ móc đơn sóng lượn `D5–G4–A4–Bb4–A4` rồi nâng lên quãng 8 (`8va`) trong trẻo ở ô 19–25.
-- **Điệp khúc cao trào (Ô 26–36) (Ô 26–36):** Giai điệu bay lên `G5 – F5 – Eb5 – D5` trên vòng `Gm – Cm – F – Bb – Gm – Am7b5 – D7` đầy cảm xúc.
-- **Tái hiện & Kết về G Minor (Ô 37–49) (Ô 37–49):** Lặp cao trào ở quãng cao `D6 – C6 – Bb5 – A5` rồi khép lại lãng mạn trên hợp âm `Gm` ngân 2 ô cuối.
+- **Intro & Chủ đề A1 (Ô 1–11):** Mở đầu bằng mô-típ `G5–A5–A5–Bb5–Bb5–A5` trên hợp âm rải `Gm – Cm – F – Bb – D`, chú ý ô 5 chuyển nhịp `2/4`.
+- **Chủ đề A2 & Đoạn 8va bay bổng (Ô 12–25):** Chuyển sang mô-típ sóng lượn `D5–G4–Bb4–D5–C5` (dấu bình `E♮` ở ô 16) rồi nâng lên quãng 8 (`8va`) ở ô 19–25.
+- **Điệp khúc cao trào (Ô 26–36):** Giai điệu bay lên `Bb5 – Eb5 – A5 – D5` trên vòng `Gm – Cm – F – Bb – Gm – Am-5 – D7` (bass `D3–E♮3–F#3` ở ô 32).
+- **Tái hiện & Kết về G Minor (Ô 37–49):** Lặp cao trào `Bb5 – C6 – F5` rồi khép lại lãng mạn với nốt `G5` ngân nối qua 2 ô cuối trên hợp âm `Gm`.
 
 ### Quy trình tập từng tay trước khi ghép
 
