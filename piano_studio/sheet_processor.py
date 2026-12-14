@@ -330,6 +330,118 @@ def engrave_json_sheet(
     return png_paths, system_crops
 
 
+def _detect_staves_on_page(gray: np.ndarray) -> list[tuple[int, int]]:
+    """Detect 5-line music staves on a page using horizontal morphology + peak validation.
+
+    Reliably detects short final systems (e.g. ~15-20% page width) while rejecting
+    title text, lyrics, chord symbols, and footer logos.
+    """
+    _, img_w = gray.shape
+    dark = (gray < 215).astype(np.uint8)
+    kw = max(40, int(img_w * 0.08))
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kw, 1))
+    horiz = cv2.morphologyEx(dark, cv2.MORPH_OPEN, kernel)
+    row_proj = horiz.mean(axis=1)
+
+    staff_rows = np.where(row_proj > 0.12)[0]
+    if staff_rows.size == 0:
+        return []
+
+    staves: list[tuple[int, int]] = []
+
+    def _maybe_add(s0: int, sp: int) -> None:
+        if not (12 <= (sp - s0) <= 120):
+            return
+        sub = row_proj[s0 : sp + 1]
+        p_thresh = max(0.12, float(sub.max()) * 0.45)
+        active = sub > p_thresh
+        peaks = int(np.sum(active[1:] & ~active[:-1])) + (1 if active[0] else 0)
+        active_idx = np.where(active)[0]
+        if peaks >= 4 and active_idx.size:
+            staves.append((s0 + int(active_idx[0]), s0 + int(active_idx[-1])))
+
+    s0 = int(staff_rows[0])
+    sp = s0
+    for r in staff_rows[1:]:
+        if int(r) - sp > 14:
+            _maybe_add(s0, sp)
+            s0 = int(r)
+        sp = int(r)
+    _maybe_add(s0, sp)
+    return staves
+
+
+def _detect_system_measure_x_ranges(
+    gray_crop: np.ndarray,
+    staff_y0: int,
+    staff_y1: int,
+    m_cnt: int,
+    img_w: int,
+) -> list[tuple[int, int]]:
+    """Detect engraved barlines inside the staff vertical band, excluding chord/rehearsal boxes and clefs."""
+    sy0 = max(0, staff_y0)
+    sy1 = min(gray_crop.shape[0] - 1, staff_y1)
+    staff_h = max(10, sy1 - sy0)
+    band = (gray_crop[sy0 : sy1 + 1, :] < 210).astype(np.uint8)
+
+    col_any = band.mean(axis=0)
+    active_cols = np.where(col_any > 0.12)[0]
+    if active_cols.size > 10:
+        staff_x0 = int(active_cols[0])
+        staff_x1 = int(active_cols[-1])
+        staff_w = staff_x1 - staff_x0
+        clef_skip = min(int(staff_w * 0.25), max(45, int(staff_w * 0.06)))
+        usable_x0 = staff_x0 + clef_skip
+        usable_x1 = staff_x1 - max(2, int(staff_w * 0.008))
+    else:
+        usable_x0 = int(img_w * 0.08)
+        usable_x1 = int(img_w * 0.94)
+
+    if m_cnt <= 1:
+        return [(usable_x0, usable_x1)]
+
+    # Vertical morphological opening strictly inside the staff band to isolate full-height barlines
+    vh = max(12, int(staff_h * 0.82))
+    v_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (1, vh))
+    vert = cv2.morphologyEx(band, cv2.MORPH_OPEN, v_kernel)
+    v_cols = np.where(vert.max(axis=0) > 0)[0]
+
+    bar_xs: list[int] = []
+    if v_cols.size:
+        c0 = int(v_cols[0])
+        cp = c0
+        for c in v_cols[1:]:
+            if int(c) - cp > 8:
+                bar_xs.append((c0 + cp) // 2)
+                c0 = int(c)
+            cp = int(c)
+        bar_xs.append((c0 + cp) // 2)
+
+    min_mw = (usable_x1 - usable_x0) / (m_cnt * 2.2)
+    internal = [x for x in bar_xs if usable_x0 + min_mw <= x <= usable_x1 - min_mw]
+
+    if len(internal) == m_cnt - 1:
+        pts = [usable_x0] + internal + [usable_x1]
+        return [(pts[j], pts[j + 1]) for j in range(m_cnt)]
+
+    if len(internal) > m_cnt - 1:
+        chosen: list[int] = []
+        for k in range(1, m_cnt):
+            target = usable_x0 + k * (usable_x1 - usable_x0) / m_cnt
+            best = min(internal, key=lambda x: abs(x - target))
+            if not chosen or best > chosen[-1] + min_mw * 0.5:
+                chosen.append(best)
+        if len(chosen) == m_cnt - 1:
+            pts = [usable_x0] + chosen + [usable_x1]
+            return [(pts[j], pts[j + 1]) for j in range(m_cnt)]
+
+    step = (usable_x1 - usable_x0) / max(1, m_cnt)
+    return [
+        (int(usable_x0 + j * step), int(usable_x0 + (j + 1) * step))
+        for j in range(m_cnt)
+    ]
+
+
 def process_pdf_sheet(
     pdf_path: Path,
     png_dir: Path,
@@ -337,8 +449,9 @@ def process_pdf_sheet(
     render_scale: float = 2.5,
     system_measure_counts: list[int] | None = None,
     staves_per_system: int = 2,
+    system_measure_x_ranges: list[list[list[float] | tuple[float, float]]] | None = None,
 ) -> tuple[list[Path], list[SystemCrop]]:
-    """Render an existing PDF sheet to page PNGs and detect grand-staff systems + barlines."""
+    """Render an existing PDF sheet to page PNGs and detect grand-staff or 1-staff systems + barlines."""
     png_dir.mkdir(parents=True, exist_ok=True)
     pdf_doc = pdfium.PdfDocument(str(pdf_path))
     png_paths: list[Path] = []
@@ -352,43 +465,35 @@ def process_pdf_sheet(
         pil_img.save(png_path, optimize=True)
         png_paths.append(png_path)
 
-        # Detect true horizontal staff lines (rows with >45% dark pixels across page width)
         gray = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2GRAY)
-        dark = (gray < 225).astype(np.uint8)
-        row_proj = dark.mean(axis=1)
-        staff_rows = np.where(row_proj > 0.45)[0]
-        if staff_rows.size == 0:
+        staves = _detect_staves_on_page(gray)
+        if not staves:
             continue
 
-        # Cluster staff rows into individual staves (gap > 14px), then pair/group into grand-staff systems
-        staves: list[tuple[int, int]] = []
-        s0 = int(staff_rows[0])
-        sp = s0
-        for r in staff_rows[1:]:
-            if int(r) - sp > 14:
-                if sp - s0 >= 12:
-                    staves.append((s0, sp))
-                s0 = int(r)
-            sp = int(r)
-        if sp - s0 >= 12:
-            staves.append((s0, sp))
-
-        # Pair consecutive staves into grand-staff systems (2 staves per grand staff)
-        bands: list[tuple[int, int]] = []
+        # Group staves into systems: (y0, y1, staff_y0, staff_y1)
+        bands: list[tuple[int, int, int, int]] = []
         img_h, img_w = gray.shape
         i = 0
         while i < len(staves):
             if staves_per_system == 1:
                 y_top, y_bot = staves[i]
-                pad_top = max(56, int((y_bot - y_top) * 1.15))
-                pad_bot = max(68, int((y_bot - y_top) * 1.45))
+                staff_h = max(20, y_bot - y_top)
+                pad_top = max(72, int(staff_h * 1.55))
+                pad_bot = max(52, int(staff_h * 1.15))
                 y0 = max(0, y_top - pad_top)
                 y1 = min(img_h, y_bot + pad_bot)
                 if bands and y0 < bands[-1][1]:
-                    mid = (bands[-1][1] + y0) // 2
-                    bands[-1] = (bands[-1][0], mid)
-                    y0 = mid
-                bands.append((y0, y1))
+                    prev_y0, prev_y1, prev_sy0, prev_sy1 = bands[-1]
+                    gap = y_top - prev_sy1
+                    if gap > 0:
+                        # Give 62% of inter-staff gap to the next system's pad_top so chord symbols
+                        # (Dm7, FΔ, G9, etc.) stay cleanly above the staff without bleeding upward.
+                        split_y = prev_sy1 + int(gap * 0.38)
+                    else:
+                        split_y = (prev_y1 + y0) // 2
+                    bands[-1] = (prev_y0, split_y, prev_sy0, prev_sy1)
+                    y0 = split_y
+                bands.append((y0, y1, y_top, y_bot))
                 i += 1
             elif i + 1 < len(staves):
                 y_top = staves[i][0]
@@ -398,41 +503,48 @@ def process_pdf_sheet(
                 y0 = max(0, y_top - pad_top)
                 y1 = min(img_h, y_bot + pad_bot)
                 if bands and y0 < bands[-1][1]:
-                    mid = (bands[-1][1] + y0) // 2
-                    bands[-1] = (bands[-1][0], mid)
+                    prev_y0, prev_y1, prev_sy0, prev_sy1 = bands[-1]
+                    mid = (prev_y1 + y0) // 2
+                    bands[-1] = (prev_y0, mid, prev_sy0, prev_sy1)
                     y0 = mid
-                bands.append((y0, y1))
+                bands.append((y0, y1, y_top, y_bot))
                 i += 2
             else:
                 if not bands:
                     y_top, y_bot = staves[i]
-                    bands.append((max(0, y_top - 45), min(img_h, y_bot + 45)))
+                    bands.append((max(0, y_top - 45), min(img_h, y_bot + 45), y_top, y_bot))
                 i += 1
 
-        for y0, y1 in bands:
+        for y0, y1, sy0, sy1 in bands:
             crop = pil_img.crop((0, y0, img_w, y1))
-            m_cnt = (
-                system_measure_counts[sys_idx]
-                if system_measure_counts and sys_idx < len(system_measure_counts)
-                else measures_per_system
-            )
-            # Detect left/right staff bounds horizontally
-            band_dark = dark[y0:y1, :]
-            col_proj = band_dark.mean(axis=0)
-            active_cols = np.where(col_proj > 0.08)[0]
-            if active_cols.size > 10:
-                staff_x0 = int(active_cols[0])
-                staff_x1 = int(active_cols[-1])
-                usable_x0 = staff_x0 + int((staff_x1 - staff_x0) * 0.06)
-                usable_x1 = staff_x1 - int((staff_x1 - staff_x0) * 0.01)
+            if system_measure_counts and sys_idx < len(system_measure_counts):
+                m_cnt = system_measure_counts[sys_idx]
+            elif system_measure_x_ranges and sys_idx < len(system_measure_x_ranges):
+                m_cnt = len(system_measure_x_ranges[sys_idx])
             else:
-                usable_x0 = int(img_w * 0.08)
-                usable_x1 = int(img_w * 0.94)
-            step = (usable_x1 - usable_x0) / max(1, m_cnt)
-            ranges = [
-                (int(usable_x0 + j * step), int(usable_x0 + (j + 1) * step))
-                for j in range(m_cnt)
-            ]
+                m_cnt = measures_per_system
+
+            custom_ranges = (
+                system_measure_x_ranges[sys_idx]
+                if system_measure_x_ranges and sys_idx < len(system_measure_x_ranges)
+                else None
+            )
+            if custom_ranges and len(custom_ranges) == m_cnt:
+                ranges: list[tuple[int, int]] = []
+                for rx0, rx1 in custom_ranges:
+                    if 0.0 <= float(rx0) <= 1.0 and 0.0 <= float(rx1) <= 1.0:
+                        ranges.append((int(round(float(rx0) * img_w)), int(round(float(rx1) * img_w))))
+                    else:
+                        ranges.append((int(round(float(rx0))), int(round(float(rx1)))))
+            else:
+                ranges = _detect_system_measure_x_ranges(
+                    gray_crop=gray[y0:y1, :],
+                    staff_y0=sy0 - y0,
+                    staff_y1=sy1 - y0,
+                    m_cnt=m_cnt,
+                    img_w=img_w,
+                )
+
             system_crops.append(
                 SystemCrop(
                     system_idx=sys_idx,

@@ -143,9 +143,16 @@ def render_score_audio(
     """
     bpm = float(score.get("bpm", 84)) * tempo_ratio
     sec_per_beat = 60.0 / bpm
-    beats_per_measure = int(score.get("time_signature", "4/4").split("/")[0])
+    ts_beats = int(score.get("time_signature", "4/4").split("/")[0])
+    default_beats = float(score.get("beats_per_measure", ts_beats))
     measures = score["measures"]
-    total_beats = len(measures) * beats_per_measure
+    measure_beats = [float(m.get("beats", default_beats)) for m in measures]
+    measure_start_beats: list[float] = []
+    acc_beats = 0.0
+    for mb in measure_beats:
+        measure_start_beats.append(acc_beats)
+        acc_beats += mb
+    total_beats = acc_beats
     total_s = lead_in_s + total_beats * sec_per_beat + tail_s
 
     n_total = int(math.ceil(total_s * SAMPLE_RATE))
@@ -153,7 +160,7 @@ def render_score_audio(
     events: list[dict[str, Any]] = []
 
     for m_idx, measure in enumerate(measures):
-        m_beat_offset = m_idx * beats_per_measure
+        m_beat_offset = measure_start_beats[m_idx]
         sustain = bool(measure.get("pedal", True))
         for hand_key in ("rh", "lh"):
             for item in measure.get(hand_key, []):
