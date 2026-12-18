@@ -16,7 +16,7 @@ Trọn vẹn 3 trang (42 ô nhịp) bản chuyển soạn dễ **Kiss the Rain**
 <div class="piano-specs-grid">
   <div class="piano-spec-item"><strong>Giọng (Key)</strong><span>C Major (Đô trưởng)</span></div>
   <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>4/4</span></div>
-  <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 51 BPM (75%) · ♩ = 68 BPM (100%)</span></div>
+  <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 49 BPM (75%) · ♩ = 65 BPM (100%)</span></div>
   <div class="piano-spec-item"><strong>Trình độ</strong><span>Trung cấp nhẹ (Chương 4)</span></div>
   <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Đệm rải 5 nốt móc đơn lên cao đặc trưng của Yiruma (C–G–Am–Em–F–C–Dm–G), chạy móc kép lấy đà nhẹ tay phải và kiểm soát pedal sạch theo từng ô nhịp</span></div>
 </div>
@@ -27,8 +27,8 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 
 <div class="piano-video-tabs" data-video-group="kiss_the_rain_yiruma_c_major">
   <div class="piano-tab-bar">
-    <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('kiss_the_rain_yiruma_c_major', 'slow', this)">Bản tập chậm — 75% (51 BPM)</button>
-    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('kiss_the_rain_yiruma_c_major', 'full', this)">Bản chuẩn — 100% (68 BPM)</button>
+    <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('kiss_the_rain_yiruma_c_major', 'slow', this)">Bản tập chậm — 75% (49 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('kiss_the_rain_yiruma_c_major', 'full', this)">Bản chuẩn — 100% (65 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="kiss_the_rain_yiruma_c_major-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/kiss-the-rain-yiruma-c-major-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
@@ -62,7 +62,7 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 
 ### Quy trình tập từng tay trước khi ghép
 
-1. **Bước 1 — Đọc & tập riêng tay phải (75% · 51 BPM):** Chơi đúng số ngón, chú ý ngân đủ trường độ và giữ cổ tay thả lỏng.
-2. **Bước 2 — Tập riêng tay trái (51 BPM):** Đảm bảo chuyển vị trí hợp âm/bass gọn gàng, không bị khựng ở vạch nhịp.
+1. **Bước 1 — Đọc & tập riêng tay phải (75% · 49 BPM):** Chơi đúng số ngón, chú ý ngân đủ trường độ và giữ cổ tay thả lỏng.
+2. **Bước 2 — Tập riêng tay trái (49 BPM):** Đảm bảo chuyển vị trí hợp âm/bass gọn gàng, không bị khựng ở vạch nhịp.
 3. **Bước 3 — Ghép hai tay từng 4 ô nhịp:** Bật **Bản tập chậm (75%)** để kiểm tra điểm rơi phách 1 và phách 3.
-4. **Bước 4 — Hoàn thiện tốc độ chuẩn (68 BPM):** Chỉ tăng lên 100% khi đã chơi liền mạch trọn bài 3 lần không vấp.
+4. **Bước 4 — Hoàn thiện tốc độ chuẩn (65 BPM):** Chỉ tăng lên 100% khi đã chơi liền mạch trọn bài 3 lần không vấp.
