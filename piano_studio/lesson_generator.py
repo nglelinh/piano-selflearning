@@ -16,6 +16,7 @@ def generate_lesson_markdown(
     sheet_png_rels: list[str],
     sheet_pdf_rel: str | None,
     repo_root: Path,
+    bass_hints: bool = True,
 ) -> Path:
     """Write a standardized 4-section Vietnamese Jekyll lesson post."""
     ch_num = f"{int(chapter):02d}"
@@ -33,6 +34,7 @@ def generate_lesson_markdown(
     techniques = score.get("techniques", "Đọc khuôn nhạc, giữ đều nhịp, phối hợp hai tay")
     summary = score.get("summary", f"Tác phẩm thực hành **{score['title']}** giọng **{key_sig}**.")
     uid = slug.replace("-", "_")
+    has_bass_hints = bool(bass_hints and int(score.get("staves_per_system", 2)) == 2)
 
     lines: list[str] = [
         "---",
@@ -98,6 +100,14 @@ def generate_lesson_markdown(
             "",
         ]
     )
+
+    if has_bass_hints:
+        lines.extend(
+            [
+                "> **Gợi ý đọc khóa Fa:** Tên nốt nhạc tay trái (`C–B`) được in trực tiếp bằng màu **xanh tím** bên dưới từng nốt ở dòng khóa Fa trên cả ảnh sheet và file PDF tải về để bạn tập đọc nhanh và khớp với màu highlight tay trái trên bàn phím.",
+                "",
+            ]
+        )
 
     if sheet_pdf_rel:
         lines.extend(

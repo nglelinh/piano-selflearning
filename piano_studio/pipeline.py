@@ -29,6 +29,7 @@ def run_pipeline(
     pdf_path: Path | None = None,
     slow_ratio: float = 0.75,
     measures_per_system: int = 4,
+    bass_hints: bool = True,
     commit: bool = False,
     push: bool = False,
 ) -> dict[str, Path]:
@@ -36,6 +37,8 @@ def run_pipeline(
     score = json.loads(score_path.read_text(encoding="utf-8"))
     score["slow_ratio"] = slow_ratio
     slug = score["slug"]
+    staves_per_system = int(score.get("staves_per_system", 2))
+    effective_bass_hints = bool(bass_hints and staves_per_system == 2)
 
     sheet_dir = repo_root / "assets" / "sheets" / slug
     video_dir = repo_root / "assets" / "videos"
@@ -44,16 +47,20 @@ def run_pipeline(
 
     out_pdf = sheet_dir / f"{slug}.pdf"
 
-    # 1. Sheet processing (PDF crop OR JSON engraving -> PDF + crisp PNG pages)
+    # 1. Sheet processing (PDF crop OR JSON engraving -> PDF + crisp PNG pages with bass-clef hints)
     if pdf_path is not None:
-        shutil.copy2(pdf_path, out_pdf)
+        if pdf_path.resolve() != out_pdf.resolve():
+            shutil.copy2(pdf_path, out_pdf)
         png_paths, system_crops = process_pdf_sheet(
             pdf_path=out_pdf,
             png_dir=sheet_dir,
             measures_per_system=measures_per_system,
             system_measure_counts=score.get("system_measure_counts"),
-            staves_per_system=int(score.get("staves_per_system", 2)),
+            staves_per_system=staves_per_system,
             system_measure_x_ranges=score.get("system_measure_x_ranges"),
+            score=score,
+            bass_hints=effective_bass_hints,
+            rebuild_pdf=effective_bass_hints,
         )
     else:
         png_paths, system_crops = engrave_json_sheet(
@@ -61,6 +68,7 @@ def run_pipeline(
             output_pdf=out_pdf,
             png_dir=sheet_dir,
             measures_per_system=measures_per_system,
+            bass_hints=effective_bass_hints,
         )
 
     # 2. Synthesize 48kHz stereo audio & render 16:9 Full HD Split-Screen videos (75% & 100%)
@@ -93,6 +101,7 @@ def run_pipeline(
         sheet_png_rels=[str(p.relative_to(repo_root)) for p in png_paths],
         sheet_pdf_rel=str(out_pdf.relative_to(repo_root)),
         repo_root=repo_root,
+        bass_hints=effective_bass_hints,
     )
 
     # 4. Optional git commit & push to GitHub Pages
@@ -128,6 +137,11 @@ def main() -> None:
     parser.add_argument("--order", required=True, type=int, help="Lesson order within chapter.")
     parser.add_argument("--slow-ratio", type=float, default=0.75, help="Slow practice ratio (default 0.75).")
     parser.add_argument("--measures-per-system", type=int, default=4, help="Measures per staff system.")
+    parser.add_argument(
+        "--no-bass-hints",
+        action="store_true",
+        help="Disable indigo C–B note-name hints below the bass-clef staff (enabled by default).",
+    )
     parser.add_argument("--commit", action="store_true", help="Commit generated files to git.")
     parser.add_argument("--push", action="store_true", help="Push commit to origin/main.")
     args = parser.parse_args()
@@ -139,6 +153,7 @@ def main() -> None:
         pdf_path=args.pdf.resolve() if args.pdf else None,
         slow_ratio=args.slow_ratio,
         measures_per_system=args.measures_per_system,
+        bass_hints=not args.no_bass_hints,
         commit=args.commit,
         push=args.push,
     )
