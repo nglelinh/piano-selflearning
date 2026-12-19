@@ -1,4 +1,8 @@
+---
+layout: null
+---
 User-agent: *
 Allow: /
+Disallow: /login/
 
-Sitemap: https://piano-selflearning.pages.dev/sitemap.xml
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
