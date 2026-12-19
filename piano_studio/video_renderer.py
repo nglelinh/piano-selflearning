@@ -1,8 +1,9 @@
-"""16:9 Full HD Split-Screen piano tutorial video renderer (Sheet + Beat Cursor / 61-key C-B Keyboard)."""
+"""16:9 Full HD Split-Screen piano tutorial video renderer (Glowing Notes + Bouncing Ball / 61-key C-B Keyboard)."""
 
 from __future__ import annotations
 
 import bisect
+import math
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,12 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from sheet_processor import SystemCrop
+from audio_synth import note_to_midi
+from sheet_processor import (
+    SystemCrop,
+    _detect_bass_stems_in_bar,
+    _note_diatonic_step,
+)
 
 WIDTH = 1920
 HEIGHT = 1080
@@ -118,8 +124,8 @@ def _prepare_system_stage(
     tempo_ratio: float,
     font_title: ImageFont.ImageFont,
     font_meta: ImageFont.ImageFont,
-) -> tuple[Image.Image, dict[int, tuple[int, int]], tuple[int, int]]:
-    """Build the cached top-half frame (header + active system + next-system preview)."""
+) -> tuple[Image.Image, dict[int, tuple[int, int]], tuple[int, int], tuple[float, int, int]]:
+    """Build the cached top-half frame (header + active system + next-system preview) and transform."""
     stage = Image.new("RGB", (WIDTH, KEYBOARD_TOP), (255, 255, 255))
     draw = ImageDraw.Draw(stage)
 
@@ -127,7 +133,6 @@ def _prepare_system_stage(
     draw.rectangle([0, 0, WIDTH, HEADER_H], fill=(32, 32, 32))
     bpm_eff = int(round(float(score.get("bpm", 84)) * tempo_ratio))
     speed_label = f"{int(round(tempo_ratio * 100))}% ({bpm_eff} BPM)"
-    # Right-aligned legend & tempo badge (measure first to prevent header overlap)
     badge = f"Tốc độ: {speed_label}   |   Tay phải (Xanh dương)  ·  Tay trái (Xanh tím)"
     bbox = draw.textbbox((0, 0), badge, font=font_meta)
     bw = bbox[2] - bbox[0]
@@ -140,7 +145,7 @@ def _prepare_system_stage(
         title_text = title_text[:-2].rstrip() + "…"
     draw.text((28, 17), title_text, fill=(255, 255, 255), font=font_title)
 
-    # Active system (upper 390px of stage)
+    # Active system (upper 370px of stage)
     active_box_h = 370
     active_img, scale = _fit_system_image(active_sys.image, WIDTH - 80, active_box_h)
     ax0 = (WIDTH - active_img.size[0]) // 2
@@ -156,7 +161,6 @@ def _prepare_system_stage(
     draw.line([(40, preview_y), (WIDTH - 40, preview_y)], fill=(229, 231, 235), width=2)
     if next_sys is not None:
         prev_img, _ = _fit_system_image(next_sys.image, WIDTH - 140, 175)
-        # Soften next system preview slightly
         arr = np.array(prev_img, dtype=np.float32)
         arr = arr * 0.55 + 255.0 * 0.45
         faded = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
@@ -164,7 +168,7 @@ def _prepare_system_stage(
         py0 = preview_y + 12
         stage.paste(faded, (px0, py0))
 
-    return stage, measure_x_map, (ay0, ay0 + active_img.size[1])
+    return stage, measure_x_map, (ay0, ay0 + active_img.size[1]), (scale, ax0, ay0)
 
 
 def _draw_keyboard(
@@ -178,11 +182,9 @@ def _draw_keyboard(
     """Draw the 61-key top-down piano keyboard with C-B labels and RH/LH highlights."""
     draw = ImageDraw.Draw(base_img)
 
-    # Dark felt & chassis bar above keyboard
     draw.rectangle([0, KEYBOARD_TOP, WIDTH, HEIGHT], fill=(24, 24, 27))
     draw.rectangle([0, KEYBOARD_TOP, WIDTH, KEYBOARD_TOP + 6], fill=(153, 27, 27))
 
-    # White keys
     for wk in white_keys:
         m = wk["midi"]
         x0, y0, x1, y1 = wk["rect"]
@@ -202,7 +204,6 @@ def _draw_keyboard(
 
         draw.rounded_rectangle([x0, y0, x1, y1], radius=5, fill=fill, outline=(148, 163, 184), width=1)
 
-        # Label C-B at bottom of every white key (mark C4 clearly)
         label = "C4" if m == 60 else wk["label"]
         fnt = font_c4 if m == 60 else font_key
         if m == 60 and hand is None:
@@ -212,7 +213,6 @@ def _draw_keyboard(
         cx = (x0 + x1) // 2 - tw // 2
         draw.text((cx, y1 - 36), label, fill=text_col, font=fnt)
 
-    # Black keys
     for bk in black_keys:
         m = bk["midi"]
         x0, y0, x1, y1 = bk["rect"]
@@ -228,6 +228,234 @@ def _draw_keyboard(
         draw.rounded_rectangle([x0, y0, x1, y1], radius=4, fill=fill, outline=(63, 63, 70), width=1)
 
 
+def _make_glow_sprite(
+    radius: int,
+    rgb: tuple[int, int, int],
+    core_rgb: tuple[int, int, int],
+) -> tuple[np.ndarray, np.ndarray]:
+    """Pre-build a silky RGBA radial glow sprite for active noteheads."""
+    yy, xx = np.mgrid[-radius : radius + 1, -radius : radius + 1].astype(np.float32)
+    dist = np.sqrt(xx * xx + yy * yy) / float(radius)
+    bloom = np.exp(-3.2 * dist * dist) * 0.72
+    core = np.exp(-16.0 * dist * dist) * 0.55
+    alpha = np.clip(bloom + core, 0.0, 0.90)
+    alpha[dist > 1.0] = 0.0
+    core_w = np.clip(np.exp(-10.0 * dist * dist), 0.0, 1.0)[..., None]
+    color = np.array(rgb, dtype=np.float32) * (1.0 - core_w) + np.array(core_rgb, dtype=np.float32) * core_w
+    return color, alpha[..., None]
+
+
+def _make_ball_sprite(radius: int = 11) -> tuple[np.ndarray, np.ndarray]:
+    """Pre-build a glossy 3D amber-gold bouncing ball sprite with soft drop shadow."""
+    R = radius + 4
+    yy, xx = np.mgrid[-R : R + 1, -R : R + 1].astype(np.float32)
+    dist = np.sqrt(xx * xx + yy * yy)
+    s_dist = np.sqrt(xx * xx + (yy - 2.2) ** 2)
+    shadow_a = np.clip(np.exp(-((s_dist / (radius * 1.15)) ** 2) * 2.2) * 0.32, 0.0, 0.35)
+    sphere_a = np.clip((radius + 0.6 - dist) / 1.2, 0.0, 1.0)
+
+    lx, ly = -radius * 0.35, -radius * 0.38
+    spec_d = np.sqrt((xx - lx) ** 2 + (yy - ly) ** 2) / float(radius)
+    spec = np.clip(np.exp(-4.8 * spec_d * spec_d), 0.0, 1.0)
+    rim = np.clip(dist / float(radius), 0.0, 1.0)
+
+    base_col = np.array([245.0, 158.0, 11.0], dtype=np.float32)
+    rim_col = np.array([180.0, 83.0, 9.0], dtype=np.float32)
+    hi_col = np.array([255.0, 251.0, 235.0], dtype=np.float32)
+
+    sphere_rgb = base_col * (1.0 - 0.55 * rim[..., None]) + rim_col * (0.55 * rim[..., None])
+    sphere_rgb = sphere_rgb * (1.0 - 0.78 * spec[..., None]) + hi_col * (0.78 * spec[..., None])
+
+    out_a = sphere_a + shadow_a * (1.0 - sphere_a)
+    shadow_rgb = np.array([30.0, 27.0, 75.0], dtype=np.float32)
+    denom = np.maximum(out_a, 1e-5)[..., None]
+    out_rgb = (
+        sphere_rgb * sphere_a[..., None]
+        + shadow_rgb * (shadow_a * (1.0 - sphere_a))[..., None]
+    ) / denom
+    return np.clip(out_rgb, 0.0, 255.0), out_a[..., None]
+
+
+def _blend_sprite(
+    frame: np.ndarray,
+    cx: int,
+    cy: int,
+    sprite_rgb: np.ndarray,
+    sprite_a: np.ndarray,
+    strength: float = 1.0,
+) -> None:
+    if strength <= 0.02:
+        return
+    sh, sw = sprite_a.shape[:2]
+    ry, rx = sh // 2, sw // 2
+    fh, fw = frame.shape[:2]
+    x0, y0 = cx - rx, cy - ry
+    x1, y1 = x0 + sw, y0 + sh
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    sx1, sy1 = sw - max(0, x1 - fw), sh - max(0, y1 - fh)
+    if sx1 <= sx0 or sy1 <= sy0:
+        return
+    fx0, fy0 = max(0, x0), max(0, y0)
+    fx1, fy1 = fx0 + (sx1 - sx0), fy0 + (sy1 - sy0)
+    a = sprite_a[sy0:sy1, sx0:sx1] * strength
+    dst = frame[fy0:fy1, fx0:fx1].astype(np.float32)
+    frame[fy0:fy1, fx0:fx1] = np.clip(dst * (1.0 - a) + sprite_rgb[sy0:sy1, sx0:sx1] * a, 0.0, 255.0).astype(np.uint8)
+
+
+def _draw_ripple_ring(
+    frame: np.ndarray,
+    cx: int,
+    cy: int,
+    radius: float,
+    rgb: tuple[int, int, int],
+    alpha: float,
+    thickness: float = 2.2,
+) -> None:
+    if alpha <= 0.03 or radius < 2.0:
+        return
+    R = int(math.ceil(radius + thickness + 2))
+    fh, fw = frame.shape[:2]
+    fx0, fy0 = max(0, cx - R), max(0, cy - R)
+    fx1, fy1 = min(fw, cx + R + 1), min(fh, cy + R + 1)
+    if fx1 <= fx0 or fy1 <= fy0:
+        return
+    yy, xx = np.mgrid[fy0:fy1, fx0:fx1].astype(np.float32)
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    ring = np.clip(1.0 - np.abs(dist - radius) / thickness, 0.0, 1.0) * alpha
+    dst = frame[fy0:fy1, fx0:fx1].astype(np.float32)
+    col = np.array(rgb, dtype=np.float32)
+    frame[fy0:fy1, fx0:fx1] = np.clip(dst * (1.0 - ring[..., None]) + col * ring[..., None], 0.0, 255.0).astype(np.uint8)
+
+
+def _compute_note_fx_tracks(
+    score: dict[str, Any],
+    system_crops: list[SystemCrop],
+    stage_transforms: list[tuple[float, int, int]],
+    tempo_ratio: float,
+    lead_in_s: float,
+) -> tuple[dict[int, list[dict[str, Any]]], dict[int, tuple[list[float], list[dict[str, Any]]]]]:
+    """Precompute exact stage (x, y) notehead coords and bouncing-ball waypoints per system."""
+    bpm = float(score.get("bpm", 84)) * tempo_ratio
+    sec_per_beat = 60.0 / bpm
+    measures = score["measures"]
+    ts_beats = int(score.get("time_signature", "4/4").split("/")[0])
+    default_beats = float(score.get("beats_per_measure", ts_beats))
+
+    measure_start_s: list[float] = []
+    acc_b = 0.0
+    for m in measures:
+        measure_start_s.append(lead_in_s + acc_b * sec_per_beat)
+        acc_b += float(m.get("beats", default_beats))
+
+    notes_by_sys: dict[int, list[dict[str, Any]]] = {}
+    ball_by_sys: dict[int, tuple[list[float], list[dict[str, Any]]]] = {}
+
+    for sys_i, sc in enumerate(system_crops):
+        if sc.treble_y is None:
+            continue
+        scale, ax0, ay0 = stage_transforms[sys_i]
+        t_top, t_bot = sc.treble_y
+        t_gap = max(4.0, (t_bot - t_top) / 4.0)
+        b_top, b_bot = sc.bass_y if sc.bass_y is not None else (0, 0)
+        b_gap = max(4.0, (b_bot - b_top) / 4.0) if sc.bass_y is not None else 0.0
+        gray_crop = sc.gray_crop
+
+        sys_notes: list[dict[str, Any]] = []
+        sys_wps: list[dict[str, Any]] = []
+
+        for bar_i, m_idx in enumerate(sc.measure_indices):
+            if m_idx >= len(measures) or bar_i >= len(sc.measure_x_ranges):
+                continue
+            m = measures[m_idx]
+            m_beats = float(m.get("beats", default_beats))
+            m_t0 = measure_start_s[m_idx]
+            mx0, mx1 = sc.measure_x_ranges[bar_i]
+            bar_w = max(20, mx1 - mx0)
+            pad_l = min(18.0, bar_w * 0.10)
+            pad_r = min(14.0, bar_w * 0.08)
+            inner_w = max(10.0, bar_w - pad_l - pad_r)
+
+            rh_beats: dict[float, list[tuple[int, float, float]]] = {}
+            lh_beats: dict[float, list[tuple[int, float, float]]] = {}
+
+            hand_pairs: list[tuple[str, bool]] = [("rh", True)]
+            if sc.bass_y is not None:
+                hand_pairs.append(("lh", False))
+
+            for hand_key, is_treble in hand_pairs:
+                hand_items = m.get(hand_key, [])
+                if not hand_items:
+                    continue
+                by_beat: dict[float, list[dict[str, Any]]] = {}
+                for item in hand_items:
+                    bk = round(float(item["beat"]), 3)
+                    by_beat.setdefault(bk, []).append(item)
+                sorted_beats = sorted(by_beat.keys())
+
+                stems: list[tuple[float, float]] = []
+                if gray_crop is not None:
+                    stems = _detect_bass_stems_in_bar(
+                        gray_crop, mx0, mx1,
+                        t_top if is_treble else b_top,
+                        t_bot if is_treble else b_bot,
+                    )
+                use_stems = len(stems) == len(sorted_beats)
+                if use_stems:
+                    for bk, (sx, _) in zip(sorted_beats, stems):
+                        exp_x = mx0 + pad_l + (bk / max(1.0, m_beats)) * inner_w
+                        if abs(sx - exp_x) > max(36.0, bar_w * 0.32):
+                            use_stems = False
+                            break
+
+                for bi, bk in enumerate(sorted_beats):
+                    if use_stems:
+                        cx_crop = stems[bi][0]
+                    else:
+                        prop_x = mx0 + pad_l + (bk / max(1.0, m_beats)) * inner_w
+                        near = [sx for sx, _ in stems if abs(sx - prop_x) <= 14.0]
+                        cx_crop = near[0] if len(near) == 1 else prop_x
+
+                    cx_stage = ax0 + cx_crop * scale
+                    for item in by_beat[bk]:
+                        dur_s = max(0.08, float(item["dur"]) * sec_per_beat)
+                        start_s = m_t0 + bk * sec_per_beat
+                        end_s = start_s + dur_s
+                        raw_notes = item["notes"] if isinstance(item["notes"], list) else [item["notes"]]
+                        for n_str in raw_notes:
+                            try:
+                                step, _ = _note_diatonic_step(n_str)
+                                midi = note_to_midi(n_str)
+                            except Exception:
+                                continue
+                            cy_crop = (
+                                t_bot - (step - 2) * (t_gap / 2.0)
+                                if is_treble
+                                else b_bot - (step + 10) * (b_gap / 2.0)
+                            )
+                            cy_stage = ay0 + cy_crop * scale
+                            sys_notes.append(
+                                {
+                                    "hand": hand_key,
+                                    "x": cx_stage,
+                                    "y": cy_stage,
+                                    "start_s": start_s,
+                                    "end_s": end_s,
+                                }
+                            )
+                            target_dict = rh_beats if is_treble else lh_beats
+                            target_dict.setdefault(bk, []).append((midi, cx_stage, cy_stage))
+
+            for bk in sorted(set(rh_beats.keys()) | set(lh_beats.keys())):
+                best = max(rh_beats[bk], key=lambda t: t[0]) if bk in rh_beats else max(lh_beats[bk], key=lambda t: t[0])
+                sys_wps.append({"t": m_t0 + bk * sec_per_beat, "x": best[1], "y": best[2]})
+
+        sys_wps.sort(key=lambda w: w["t"])
+        notes_by_sys[sys_i] = sys_notes
+        ball_by_sys[sys_i] = ([w["t"] for w in sys_wps], sys_wps)
+
+    return notes_by_sys, ball_by_sys
+
+
 def render_split_screen_video(
     score: dict[str, Any],
     system_crops: list[SystemCrop],
@@ -237,8 +465,9 @@ def render_split_screen_video(
     output_mp4: Path,
     tempo_ratio: float = 1.0,
     lead_in_s: float = 1.0,
+    note_effects: bool = True,
 ) -> Path:
-    """Render 1920x1080 30fps H.264/AAC Split-Screen MP4 video."""
+    """Render 1920x1080 30fps H.264/AAC Split-Screen MP4 video with glowing active noteheads & bouncing ball."""
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
     bpm = float(score.get("bpm", 84)) * tempo_ratio
     sec_per_beat = 60.0 / bpm
@@ -257,20 +486,78 @@ def render_split_screen_video(
     font_meta = _load_font(18, bold=False)
     font_key = _load_font(18, bold=True)
     font_c4 = _load_font(18, bold=True)
-
     white_keys, black_keys = _build_keyboard_geometry()
 
-    # Map each measure index -> system_crops index
     measure_to_sys: dict[int, int] = {}
     for s_i, sc in enumerate(system_crops):
         for m_i in sc.measure_indices:
             measure_to_sys[m_i] = s_i
 
-    # Pre-build cached top-half stage for every system
-    stages: list[tuple[Image.Image, dict[int, tuple[int, int]], tuple[int, int]]] = []
+    # Pre-build cached top-half stage as numpy arrays + exact transforms
+    stages_np: list[tuple[np.ndarray, dict[int, tuple[int, int]], tuple[int, int]]] = []
+    stage_transforms: list[tuple[float, int, int]] = []
     for s_i, sc in enumerate(system_crops):
         nxt = system_crops[s_i + 1] if s_i + 1 < len(system_crops) else None
-        stages.append(_prepare_system_stage(sc, nxt, score, tempo_ratio, font_title, font_meta))
+        st_img, mx_map, cy_band, xform = _prepare_system_stage(sc, nxt, score, tempo_ratio, font_title, font_meta)
+        stages_np.append((np.array(st_img, dtype=np.uint8), mx_map, cy_band))
+        stage_transforms.append(xform)
+
+    has_fx = bool(note_effects and any(sc.treble_y is not None for sc in system_crops))
+    notes_by_sys, ball_by_sys = (
+        _compute_note_fx_tracks(score, system_crops, stage_transforms, tempo_ratio, lead_in_s)
+        if has_fx
+        else ({}, {})
+    )
+
+    rh_glow_rgb, rh_glow_a = _make_glow_sprite(24, (14, 165, 233), (224, 242, 254))
+    lh_glow_rgb, lh_glow_a = _make_glow_sprite(24, (99, 102, 241), (224, 231, 255))
+    ball_rgb, ball_a = _make_ball_sprite(11)
+    trail_rgb, trail_a = _make_glow_sprite(7, (251, 191, 36), (254, 243, 199))
+
+    kb_cache: dict[tuple[tuple[int, str], ...], np.ndarray] = {}
+
+    def get_kb_np(active_notes: dict[int, str]) -> np.ndarray:
+        key = tuple(sorted(active_notes.items()))
+        arr = kb_cache.get(key)
+        if arr is None:
+            tmp_im = Image.new("RGB", (WIDTH, HEIGHT), (255, 255, 255))
+            _draw_keyboard(tmp_im, white_keys, black_keys, active_notes, font_key, font_c4)
+            arr = np.array(tmp_im.crop((0, KEYBOARD_TOP, WIDTH, HEIGHT)), dtype=np.uint8)
+            if len(kb_cache) < 512:
+                kb_cache[key] = arr
+        return arr
+
+    def eval_ball_pos(ts: list[float], wps: list[dict[str, Any]], t_val: float) -> tuple[float, float] | None:
+        if not wps:
+            return None
+        idx = bisect.bisect_right(ts, t_val) - 1
+        if idx < 0:
+            w0 = wps[0]
+            dt = w0["t"] - t_val
+            if dt > 0.40:
+                return None
+            u = 1.0 - (dt / 0.40)
+            return w0["x"] - (1.0 - u) * 32.0, (w0["y"] - 15.0) - 34.0 * (1.0 - u * u)
+        if idx >= len(wps) - 1:
+            wl = wps[-1]
+            dt = t_val - wl["t"]
+            if dt > 1.8:
+                return None
+            return wl["x"], wl["y"] - 15.0 - min(10.0, dt * 12.0)
+
+        w0, w1 = wps[idx], wps[idx + 1]
+        span = max(0.05, w1["t"] - w0["t"])
+        u = max(0.0, min(1.0, (t_val - w0["t"]) / span))
+        arc_h = max(20.0, min(54.0, 18.0 + 30.0 * span))
+        bx = w0["x"] + (w1["x"] - w0["x"]) * u
+        by = (1.0 - u) * (w0["y"] - 15.0) + u * (w1["y"] - 15.0) - arc_h * 4.0 * u * (1.0 - u)
+        return bx, by
+
+    c_rgb = np.array(COLOR_CURSOR[:3], dtype=np.float32)
+    c_alpha = COLOR_CURSOR[3] / 255.0
+    inv_alpha = 1.0 - c_alpha
+    line_rgb = np.array(COLOR_CURSOR_LINE[:3], dtype=np.uint8)
+    guide_rgb = np.array([16.0, 185.0, 129.0], dtype=np.float32)
 
     total_frames = int(round(total_duration_s * FPS))
     cmd = [
@@ -283,7 +570,7 @@ def render_split_screen_video(
         "-i", "-",
         "-i", str(audio_wav),
         "-c:v", "libx264",
-        "-preset", "fast",
+        "-preset", "veryfast",
         "-crf", "22",
         "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
@@ -296,6 +583,9 @@ def render_split_screen_video(
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     assert proc.stdin is not None
 
+    frame_buf = np.empty((HEIGHT, WIDTH, 3), dtype=np.uint8)
+    last_kb_key: tuple[tuple[int, str], ...] | None = None
+
     try:
         for frame_i in range(total_frames):
             t = frame_i / FPS
@@ -305,45 +595,82 @@ def render_split_screen_video(
                 beat_in_m = 0.0
                 m_beats = measure_beats[0] if measure_beats else default_beats
             else:
-                m_idx = min(
-                    n_measures - 1,
-                    max(0, bisect.bisect_right(measure_start_beats, beat_pos) - 1),
-                )
+                m_idx = min(n_measures - 1, max(0, bisect.bisect_right(measure_start_beats, beat_pos) - 1))
                 m_beats = measure_beats[m_idx]
                 beat_in_m = min(m_beats, beat_pos - measure_start_beats[m_idx])
 
             sys_i = measure_to_sys.get(m_idx, 0)
-            stage_img, m_x_map, (cursor_y0, cursor_y1) = stages[sys_i]
+            stage_arr, m_x_map, (cursor_y0, cursor_y1) = stages_np[sys_i]
+            frame_buf[:KEYBOARD_TOP, :, :] = stage_arr
 
-            frame = Image.new("RGB", (WIDTH, HEIGHT), (255, 255, 255))
-            frame.paste(stage_img, (0, 0))
-
-            # Draw moving translucent green beat cursor on top half
             if beat_pos >= 0 and m_idx in m_x_map:
                 mx0, mx1 = m_x_map[m_idx]
                 frac = max(0.0, min(1.0, beat_in_m / max(1e-6, m_beats)))
                 cx = int(round(mx0 + frac * (mx1 - mx0)))
-                overlay = Image.new("RGBA", (WIDTH, KEYBOARD_TOP), (0, 0, 0, 0))
-                od = ImageDraw.Draw(overlay)
-                od.rectangle([cx - 10, cursor_y0, cx + 10, cursor_y1], fill=COLOR_CURSOR)
-                od.line([(cx, cursor_y0), (cx, cursor_y1)], fill=COLOR_CURSOR_LINE, width=3)
-                top_rgba = frame.crop((0, 0, WIDTH, KEYBOARD_TOP)).convert("RGBA")
-                blended = Image.alpha_composite(top_rgba, overlay).convert("RGB")
-                frame.paste(blended, (0, 0))
+                sy0, sy1 = max(0, cursor_y0), min(KEYBOARD_TOP, cursor_y1 + 1)
+                if has_fx:
+                    # Soft subtle vertical guide line so glowing notes & bouncing ball shine
+                    sx0, sx1 = max(0, cx - 2), min(WIDTH, cx + 3)
+                    if sx1 > sx0 and sy1 > sy0:
+                        strip = frame_buf[sy0:sy1, sx0:sx1, :].astype(np.float32)
+                        frame_buf[sy0:sy1, sx0:sx1, :] = (strip * 0.84 + guide_rgb * 0.16).astype(np.uint8)
+                else:
+                    sx0, sx1 = max(0, cx - 10), min(WIDTH, cx + 11)
+                    if sx1 > sx0 and sy1 > sy0:
+                        strip = frame_buf[sy0:sy1, sx0:sx1, :].astype(np.float32)
+                        frame_buf[sy0:sy1, sx0:sx1, :] = (strip * inv_alpha + c_rgb * c_alpha).astype(np.uint8)
+                        lx0, lx1 = max(0, cx - 1), min(WIDTH, cx + 2)
+                        frame_buf[sy0:sy1, lx0:lx1, :] = line_rgb
 
-            # Active keyboard notes at time t
+            if has_fx:
+                # 1. Glowing active noteheads + strike ripple ring
+                for vn in notes_by_sys.get(sys_i, []):
+                    if vn["start_s"] <= t < vn["end_s"] + 0.06:
+                        elapsed = t - vn["start_s"]
+                        rem = vn["end_s"] - t
+                        if rem < 0:
+                            strength = max(0.0, 1.0 + rem / 0.06) * 0.55
+                        elif elapsed < 0.10:
+                            strength = 1.0
+                        else:
+                            strength = 0.78
+                        nx, ny = int(round(vn["x"])), int(round(vn["y"]))
+                        if vn["hand"] == "rh":
+                            _blend_sprite(frame_buf, nx, ny, rh_glow_rgb, rh_glow_a, strength)
+                            if 0.0 <= elapsed < 0.22:
+                                prog = elapsed / 0.22
+                                _draw_ripple_ring(frame_buf, nx, ny, 9.0 + prog * 18.0, (14, 165, 233), (1.0 - prog) * 0.72)
+                        else:
+                            _blend_sprite(frame_buf, nx, ny, lh_glow_rgb, lh_glow_a, strength)
+                            if 0.0 <= elapsed < 0.22:
+                                prog = elapsed / 0.22
+                                _draw_ripple_ring(frame_buf, nx, ny, 9.0 + prog * 16.0, (99, 102, 241), (1.0 - prog) * 0.65)
+
+                # 2. Glossy 3D parabolic bouncing ball + 3-dot motion trail
+                ball_entry = ball_by_sys.get(sys_i)
+                if ball_entry is not None:
+                    ts, wps = ball_entry
+                    bpos = eval_ball_pos(ts, wps, t)
+                    if bpos is not None:
+                        for dt_back, tr_str in ((0.045, 0.45), (0.09, 0.26), (0.135, 0.13)):
+                            tpos = eval_ball_pos(ts, wps, t - dt_back)
+                            if tpos is not None:
+                                _blend_sprite(frame_buf, int(round(tpos[0])), int(round(tpos[1])), trail_rgb, trail_a, tr_str)
+                        _blend_sprite(frame_buf, int(round(bpos[0])), int(round(bpos[1])), ball_rgb, ball_a, 1.0)
+
+            # Cached 61-key keyboard highlight
             active_notes: dict[int, str] = {}
             for ev in events:
                 if ev["start_s"] <= t < ev["end_s"]:
                     m = ev["midi"]
                     h = ev["hand"]
-                    if m in active_notes and active_notes[m] != h:
-                        active_notes[m] = "both"
-                    else:
-                        active_notes[m] = h
+                    active_notes[m] = "both" if (m in active_notes and active_notes[m] != h) else h
+            kb_key = tuple(sorted(active_notes.items()))
+            if kb_key != last_kb_key:
+                frame_buf[KEYBOARD_TOP:, :, :] = get_kb_np(active_notes)
+                last_kb_key = kb_key
 
-            _draw_keyboard(frame, white_keys, black_keys, active_notes, font_key, font_c4)
-            proc.stdin.write(frame.tobytes())
+            proc.stdin.write(frame_buf.tobytes())
     finally:
         proc.stdin.close()
         ret = proc.wait()
