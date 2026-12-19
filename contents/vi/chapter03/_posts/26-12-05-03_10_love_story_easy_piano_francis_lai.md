@@ -40,6 +40,8 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 
 ## 3. Sheet nhạc đọc trực tiếp & tải PDF
 
+Bản nhạc đã được bổ sung **tên nốt gợi ý màu xanh tím (`C–B`)** ngay dưới dòng khóa Fa (tay trái) cho trọn bộ 47 ô nhịp để dễ đọc nhanh khi tập.
+
 <div class="piano-sheet-actions">
   <a class="piano-download-btn" href="{{ '/assets/sheets/love-story-easy-piano-francis-lai/love-story-easy-piano-francis-lai.pdf' | relative_url }}" download>Tải file PDF để in (Love Story (Easy Piano — Francis Lai).pdf)</a>
 </div>

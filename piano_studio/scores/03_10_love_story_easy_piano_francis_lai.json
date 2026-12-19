@@ -2393,7 +2393,7 @@
       ]
     },
     {
-      "chord": "Dm - E7",
+      "chord": "Bm7b5 - E7",
       "pedal": true,
       "pedal_mark": false,
       "rh": [
@@ -2431,28 +2431,28 @@
           "beat": 0.0,
           "dur": 0.5,
           "notes": [
-            "D3"
+            "B2"
           ]
         },
         {
           "beat": 0.5,
           "dur": 0.5,
           "notes": [
-            "A3"
+            "F3"
           ]
         },
         {
           "beat": 1.0,
           "dur": 0.5,
           "notes": [
-            "D4"
+            "A3"
           ]
         },
         {
           "beat": 1.5,
           "dur": 0.5,
           "notes": [
-            "A3"
+            "F3"
           ]
         },
         {
@@ -4210,7 +4210,6 @@
           "notes": [
             "A2",
             "E3",
-            "A3",
             "C4"
           ]
         }
