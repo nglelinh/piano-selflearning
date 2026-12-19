@@ -40,6 +40,8 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 
 ## 3. Sheet nhạc đọc trực tiếp & tải PDF
 
+> **Gợi ý đọc khóa Fa:** Tên nốt nhạc tay trái (`C–B`) được in trực tiếp bằng màu **xanh tím** bên dưới từng nốt ở dòng khóa Fa trên cả ảnh sheet và file PDF tải về để bạn tập đọc nhanh và khớp với màu highlight tay trái trên bàn phím.
+
 <div class="piano-sheet-actions">
   <a class="piano-download-btn" href="{{ '/assets/sheets/melody-of-the-night-5-shi-jin/melody-of-the-night-5-shi-jin.pdf' | relative_url }}" download>Tải file PDF để in (Melody of the Night 5 (Shi Jin).pdf)</a>
 </div>
