@@ -26,12 +26,15 @@ BASS_HINT_FONT_CANDIDATES = (
 
 @dataclass
 class SystemCrop:
-    """One cropped grand-staff system ready for split-screen video rendering."""
+    """One cropped grand-staff or 1-staff system ready for split-screen video rendering."""
 
     system_idx: int
     image: Image.Image
     measure_indices: list[int]
     measure_x_ranges: list[tuple[int, int]]  # (x_start, x_end) in pixels of `image`
+    treble_y: tuple[int, int] | None = None  # (t_top, t_bot) relative to `image`
+    bass_y: tuple[int, int] | None = None    # (b_top, b_bot) relative to `image`
+    gray_crop: np.ndarray | None = None      # grayscale crop for stem/notehead snapping
 
 
 DIATONIC_INDEX = {"C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6}
@@ -373,6 +376,10 @@ def engrave_json_sheet(
                     "system_idx": page_idx + local_i,
                     "y_top_pt": y_cursor + 28.0,
                     "y_bot_pt": y_cursor - (122.0 if bass_hints else 108.0),
+                    "t_top_pt": y_cursor,
+                    "t_bot_pt": y_cursor - 24.0,
+                    "b_top_pt": y_cursor - 58.0,
+                    "b_bot_pt": y_cursor - 82.0,
                     "x_left_pt": margin_x - 10.0,
                     "x_right_pt": margin_x + sys_w + 10.0,
                     "measure_indices": list(range(m_start, m_start + len(m_slice))),
@@ -413,12 +420,19 @@ def engrave_json_sheet(
                 (int(mx0 * sx) - x0, int(mx1 * sx) - x0)
                 for mx0, mx1 in meta["x_ranges_pt"]
             ]
+            t_y0 = int(round((page_h - meta["t_top_pt"]) * sy)) - y0
+            t_y1 = int(round((page_h - meta["t_bot_pt"]) * sy)) - y0
+            b_y0 = int(round((page_h - meta["b_top_pt"]) * sy)) - y0
+            b_y1 = int(round((page_h - meta["b_bot_pt"]) * sy)) - y0
             system_crops.append(
                 SystemCrop(
                     system_idx=meta["system_idx"],
                     image=crop,
                     measure_indices=meta["measure_indices"],
                     measure_x_ranges=m_px_ranges,
+                    treble_y=(t_y0, t_y1),
+                    bass_y=(b_y0, b_y1),
+                    gray_crop=cv2.cvtColor(np.array(crop), cv2.COLOR_RGB2GRAY),
                 )
             )
 
@@ -965,7 +979,7 @@ def process_pdf_sheet(
         png_paths.append(png_path)
 
         base_sys_idx = sys_idx - len(bands)
-        for local_i, (y0, y1, _sy0, _sy1, _tb, _bb) in enumerate(bands):
+        for local_i, (y0, y1, _sy0, _sy1, tb, bb) in enumerate(bands):
             crop = pil_img.crop((0, y0, img_w, y1))
             system_crops.append(
                 SystemCrop(
@@ -973,6 +987,9 @@ def process_pdf_sheet(
                     image=crop,
                     measure_indices=page_sys_m_indices[local_i],
                     measure_x_ranges=page_sys_ranges[local_i],
+                    treble_y=(tb[0] - y0, tb[1] - y0) if tb is not None else None,
+                    bass_y=(bb[0] - y0, bb[1] - y0) if bb is not None else None,
+                    gray_crop=gray[y0:y1, :],
                 )
             )
 

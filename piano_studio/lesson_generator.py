@@ -62,7 +62,7 @@ def generate_lesson_markdown(
         "",
         "## 2. Video hướng dẫn Split-Screen (16:9 Full HD)",
         "",
-        "Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo phách và dòng xem trước; nửa dưới là bàn phím 61 phím góc nhìn thẳng trên xuống có dán nhãn `C–B` và highlight màu phân biệt **Tay phải (xanh dương)** / **Tay trái (xanh tím)**.",
+        "Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đồng bộ 2 tay**, **viên bi nhảy vòng cung theo giai điệu** và dòng xem trước; nửa dưới là bàn phím 61 phím góc nhìn thẳng trên xuống có dán nhãn `C–B` và highlight màu phân biệt **Tay phải (xanh dương)** / **Tay trái (xanh tím)**.",
         "",
     ]
 
