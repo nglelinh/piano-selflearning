@@ -7,3 +7,5 @@ imgurl: /img
 # Mezon login disabled 2026-12-06 (site is public). Set back to true to re-enable the gate.
 mezon_login:
   enabled: false
+
+  video_gate: true
