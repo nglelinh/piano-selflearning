@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('autumn_leaves_part1_reeves_wong', 'slow', this)">Bản tập chậm — 75% (69 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('autumn_leaves_part1_reeves_wong', 'full', this)">Bản chuẩn — 100% (92 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('autumn_leaves_part1_reeves_wong', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (69 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('autumn_leaves_part1_reeves_wong', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (92 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="autumn_leaves_part1_reeves_wong-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-part1-reeves-wong-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="autumn_leaves_part1_reeves_wong-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-part1-reeves-wong-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="autumn_leaves_part1_reeves_wong-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-part1-reeves-wong-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="autumn_leaves_part1_reeves_wong-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-part1-reeves-wong-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

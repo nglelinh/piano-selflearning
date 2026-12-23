@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('vong_hoa_thanh_am_melodysound', 'slow', this)">Bản tập chậm — 75% (93 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('vong_hoa_thanh_am_melodysound', 'full', this)">Bản chuẩn — 100% (124 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('vong_hoa_thanh_am_melodysound', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (93 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('vong_hoa_thanh_am_melodysound', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (124 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="vong_hoa_thanh_am_melodysound-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vong-hoa-thanh-am-melodysound-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="vong_hoa_thanh_am_melodysound-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vong-hoa-thanh-am-melodysound-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="vong_hoa_thanh_am_melodysound-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vong-hoa-thanh-am-melodysound-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="vong_hoa_thanh_am_melodysound-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vong-hoa-thanh-am-melodysound-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
