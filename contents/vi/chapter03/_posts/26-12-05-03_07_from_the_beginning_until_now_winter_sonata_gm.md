@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('from_the_beginning_until_now_winter_sonata_gm', 'slow', this)">Bản tập chậm — 75% (54 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('from_the_beginning_until_now_winter_sonata_gm', 'full', this)">Bản chuẩn — 100% (72 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('from_the_beginning_until_now_winter_sonata_gm', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (54 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('from_the_beginning_until_now_winter_sonata_gm', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (72 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="from_the_beginning_until_now_winter_sonata_gm-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/from-the-beginning-until-now-winter-sonata-gm-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="from_the_beginning_until_now_winter_sonata_gm-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/from-the-beginning-until-now-winter-sonata-gm-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="from_the_beginning_until_now_winter_sonata_gm-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/from-the-beginning-until-now-winter-sonata-gm-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="from_the_beginning_until_now_winter_sonata_gm-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/from-the-beginning-until-now-winter-sonata-gm-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

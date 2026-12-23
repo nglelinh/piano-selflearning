@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('game_of_thrones_main_theme_cm', 'slow', this)">Bản tập chậm — 75% (124 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('game_of_thrones_main_theme_cm', 'full', this)">Bản chuẩn — 100% (165 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('game_of_thrones_main_theme_cm', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (124 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('game_of_thrones_main_theme_cm', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (165 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="game_of_thrones_main_theme_cm-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/game-of-thrones-main-theme-cm-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="game_of_thrones_main_theme_cm-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/game-of-thrones-main-theme-cm-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="game_of_thrones_main_theme_cm-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/game-of-thrones-main-theme-cm-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="game_of_thrones_main_theme_cm-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/game-of-thrones-main-theme-cm-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
