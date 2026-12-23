@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('gia_dinh_nho_hanh_phuc_to_dm', 'slow', this)">Bản tập chậm — 75% (60 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('gia_dinh_nho_hanh_phuc_to_dm', 'full', this)">Bản chuẩn — 100% (80 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('gia_dinh_nho_hanh_phuc_to_dm', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (60 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('gia_dinh_nho_hanh_phuc_to_dm', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (80 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="gia_dinh_nho_hanh_phuc_to_dm-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/gia-dinh-nho-hanh-phuc-to-dm-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="gia_dinh_nho_hanh_phuc_to_dm-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/gia-dinh-nho-hanh-phuc-to-dm-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="gia_dinh_nho_hanh_phuc_to_dm-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/gia-dinh-nho-hanh-phuc-to-dm-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="gia_dinh_nho_hanh_phuc_to_dm-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/gia-dinh-nho-hanh-phuc-to-dm-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('thang_tu_la_loi_noi_doi_lead_sheet', 'slow', this)">Bản tập chậm — 75% (54 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('thang_tu_la_loi_noi_doi_lead_sheet', 'full', this)">Bản chuẩn — 100% (72 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('thang_tu_la_loi_noi_doi_lead_sheet', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (54 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('thang_tu_la_loi_noi_doi_lead_sheet', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (72 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="thang_tu_la_loi_noi_doi_lead_sheet-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/thang-tu-la-loi-noi-doi-lead-sheet-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="thang_tu_la_loi_noi_doi_lead_sheet-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/thang-tu-la-loi-noi-doi-lead-sheet-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="thang_tu_la_loi_noi_doi_lead_sheet-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/thang-tu-la-loi-noi-doi-lead-sheet-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="thang_tu_la_loi_noi_doi_lead_sheet-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/thang-tu-la-loi-noi-doi-lead-sheet-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

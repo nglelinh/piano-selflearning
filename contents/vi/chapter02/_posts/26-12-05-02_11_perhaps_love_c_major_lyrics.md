@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('perhaps_love_c_major_lyrics', 'slow', this)">Bản tập chậm — 75% (56 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('perhaps_love_c_major_lyrics', 'full', this)">Bản chuẩn — 100% (75 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('perhaps_love_c_major_lyrics', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (56 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('perhaps_love_c_major_lyrics', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (75 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="perhaps_love_c_major_lyrics-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/perhaps-love-c-major-lyrics-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="perhaps_love_c_major_lyrics-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/perhaps-love-c-major-lyrics-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="perhaps_love_c_major_lyrics-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/perhaps-love-c-major-lyrics-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="perhaps_love_c_major_lyrics-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/perhaps-love-c-major-lyrics-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

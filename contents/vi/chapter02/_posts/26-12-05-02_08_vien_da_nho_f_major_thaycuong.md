@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('vien_da_nho_f_major_thaycuong', 'slow', this)">Bản tập chậm — 75% (49 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('vien_da_nho_f_major_thaycuong', 'full', this)">Bản chuẩn — 100% (65 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('vien_da_nho_f_major_thaycuong', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (49 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('vien_da_nho_f_major_thaycuong', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (65 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="vien_da_nho_f_major_thaycuong-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vien-da-nho-f-major-thaycuong-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="vien_da_nho_f_major_thaycuong-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vien-da-nho-f-major-thaycuong-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="vien_da_nho_f_major_thaycuong-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vien-da-nho-f-major-thaycuong-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="vien_da_nho_f_major_thaycuong-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/vien-da-nho-f-major-thaycuong-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

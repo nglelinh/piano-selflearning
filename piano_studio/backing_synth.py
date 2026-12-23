@@ -858,7 +858,10 @@ def _build_note_events(
                 start_s = lead_in_s + (acc_beats + beat) * sec_per_beat
                 dur_s = dur * sec_per_beat
                 for n in ev.get("notes", []):
-                    midi = note_to_midi(n)
+                    try:
+                        midi = note_to_midi(n)
+                    except ValueError:
+                        continue
                     events.append(
                         {
                             "midi": midi,
