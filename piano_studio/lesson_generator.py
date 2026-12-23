@@ -17,6 +17,8 @@ def generate_lesson_markdown(
     sheet_pdf_rel: str | None,
     repo_root: Path,
     bass_hints: bool = True,
+    video_backing_slow_rel: str | None = None,
+    video_backing_full_rel: str | None = None,
 ) -> Path:
     """Write a standardized 4-section Vietnamese Jekyll lesson post."""
     ch_num = f"{int(chapter):02d}"
@@ -67,19 +69,43 @@ def generate_lesson_markdown(
     ]
 
     if video_slow_rel and video_full_rel:
+        tab_btns = [
+            f'    <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo(\'{uid}\', \'slow\', this)">Bản tập chậm — 75% ({bpm_slow} BPM)</button>',
+            f'    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo(\'{uid}\', \'full\', this)">Bản chuẩn — 100% ({bpm_full} BPM)</button>',
+        ]
+        tab_panes = [
+            f'  <div class="piano-video-pane active" id="{uid}-slow">',
+            f'    <video controls preload="metadata" playsinline><source src="{{{{ \'/{video_slow_rel}\' | relative_url }}}}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>',
+            "  </div>",
+            f'  <div class="piano-video-pane" id="{uid}-full">',
+            f'    <video controls preload="metadata" playsinline><source src="{{{{ \'/{video_full_rel}\' | relative_url }}}}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>',
+            "  </div>",
+        ]
+        if video_backing_slow_rel:
+            tab_btns.append(
+                f'    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo(\'{uid}\', \'backing-slow\', this)">🎻 Nhạc nền đánh theo — 75% ({bpm_slow} BPM)</button>'
+            )
+            tab_panes.extend([
+                f'  <div class="piano-video-pane" id="{uid}-backing-slow">',
+                f'    <video controls preload="metadata" playsinline><source src="{{{{ \'/{video_backing_slow_rel}\' | relative_url }}}}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>',
+                "  </div>",
+            ])
+        if video_backing_full_rel:
+            tab_btns.append(
+                f'    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo(\'{uid}\', \'backing-full\', this)">🎻 Nhạc nền đánh theo — 100% ({bpm_full} BPM)</button>'
+            )
+            tab_panes.extend([
+                f'  <div class="piano-video-pane" id="{uid}-backing-full">',
+                f'    <video controls preload="metadata" playsinline><source src="{{{{ \'/{video_backing_full_rel}\' | relative_url }}}}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>',
+                "  </div>",
+            ])
         lines.extend(
             [
                 f'<div class="piano-video-tabs" data-video-group="{uid}">',
                 '  <div class="piano-tab-bar">',
-                f'    <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo(\'{uid}\', \'slow\', this)">Bản tập chậm — 75% ({bpm_slow} BPM)</button>',
-                f'    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo(\'{uid}\', \'full\', this)">Bản chuẩn — 100% ({bpm_full} BPM)</button>',
+                *tab_btns,
                 "  </div>",
-                f'  <div class="piano-video-pane active" id="{uid}-slow">',
-                f'    <video controls preload="metadata" playsinline><source src="{{{{ \'/{video_slow_rel}\' | relative_url }}}}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>',
-                "  </div>",
-                f'  <div class="piano-video-pane" id="{uid}-full">',
-                f'    <video controls preload="metadata" playsinline><source src="{{{{ \'/{video_full_rel}\' | relative_url }}}}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>',
-                "  </div>",
+                *tab_panes,
                 "</div>",
                 "",
             ]

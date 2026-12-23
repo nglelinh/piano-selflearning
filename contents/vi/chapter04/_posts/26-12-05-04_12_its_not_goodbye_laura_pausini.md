@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đ�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('its_not_goodbye_laura_pausini', 'slow', this)">Bản tập chậm — 75% (82 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('its_not_goodbye_laura_pausini', 'full', this)">Bản chuẩn — 100% (110 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('its_not_goodbye_laura_pausini', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (82 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('its_not_goodbye_laura_pausini', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (110 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="its_not_goodbye_laura_pausini-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/its-not-goodbye-laura-pausini-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="its_not_goodbye_laura_pausini-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/its-not-goodbye-laura-pausini-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="its_not_goodbye_laura_pausini-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/its-not-goodbye-laura-pausini-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="its_not_goodbye_laura_pausini-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/its-not-goodbye-laura-pausini-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
