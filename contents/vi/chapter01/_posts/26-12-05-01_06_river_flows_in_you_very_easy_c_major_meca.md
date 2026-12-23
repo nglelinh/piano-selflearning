@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('river_flows_in_you_very_easy_c_major_meca', 'slow', this)">Bản tập chậm — 75% (54 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('river_flows_in_you_very_easy_c_major_meca', 'full', this)">Bản chuẩn — 100% (72 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('river_flows_in_you_very_easy_c_major_meca', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (54 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('river_flows_in_you_very_easy_c_major_meca', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (72 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="river_flows_in_you_very_easy_c_major_meca-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/river-flows-in-you-very-easy-c-major-meca-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="river_flows_in_you_very_easy_c_major_meca-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/river-flows-in-you-very-easy-c-major-meca-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="river_flows_in_you_very_easy_c_major_meca-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/river-flows-in-you-very-easy-c-major-meca-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="river_flows_in_you_very_easy_c_major_meca-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/river-flows-in-you-very-easy-c-major-meca-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

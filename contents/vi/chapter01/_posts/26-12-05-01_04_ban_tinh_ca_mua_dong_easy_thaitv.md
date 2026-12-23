@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('ban_tinh_ca_mua_dong_easy_thaitv', 'slow', this)">Bản tập chậm — 75% (98 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('ban_tinh_ca_mua_dong_easy_thaitv', 'full', this)">Bản chuẩn — 100% (130 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('ban_tinh_ca_mua_dong_easy_thaitv', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (98 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('ban_tinh_ca_mua_dong_easy_thaitv', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (130 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="ban_tinh_ca_mua_dong_easy_thaitv-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/ban-tinh-ca-mua-dong-easy-thaitv-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="ban_tinh_ca_mua_dong_easy_thaitv-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/ban-tinh-ca-mua-dong-easy-thaitv-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="ban_tinh_ca_mua_dong_easy_thaitv-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/ban-tinh-ca-mua-dong-easy-thaitv-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="ban_tinh_ca_mua_dong_easy_thaitv-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/ban-tinh-ca-mua-dong-easy-thaitv-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

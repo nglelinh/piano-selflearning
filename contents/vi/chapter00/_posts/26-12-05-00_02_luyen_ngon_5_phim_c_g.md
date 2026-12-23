@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('luyen_ngon_5_phim_c_g', 'slow', this)">Bản tập chậm — 75% (60 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('luyen_ngon_5_phim_c_g', 'full', this)">Bản chuẩn — 100% (80 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('luyen_ngon_5_phim_c_g', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (60 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('luyen_ngon_5_phim_c_g', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (80 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="luyen_ngon_5_phim_c_g-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/luyen-ngon-5-phim-c-g-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="luyen_ngon_5_phim_c_g-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/luyen-ngon-5-phim-c-g-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="luyen_ngon_5_phim_c_g-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/luyen-ngon-5-phim-c-g-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="luyen_ngon_5_phim_c_g-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/luyen-ngon-5-phim-c-g-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
