@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('mariage_damour_hung_music_gm', 'slow', this)">Bản tập chậm — 75% (68 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('mariage_damour_hung_music_gm', 'full', this)">Bản chuẩn — 100% (90 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('mariage_damour_hung_music_gm', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (68 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('mariage_damour_hung_music_gm', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (90 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="mariage_damour_hung_music_gm-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/mariage-damour-hung-music-gm-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="mariage_damour_hung_music_gm-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/mariage-damour-hung-music-gm-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="mariage_damour_hung_music_gm-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/mariage-damour-hung-music-gm-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="mariage_damour_hung_music_gm-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/mariage-damour-hung-music-gm-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
