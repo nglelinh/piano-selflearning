@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('song_from_a_secret_garden_cm', 'slow', this)">Bản tập chậm — 75% (51 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('song_from_a_secret_garden_cm', 'full', this)">Bản chuẩn — 100% (68 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('song_from_a_secret_garden_cm', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (51 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('song_from_a_secret_garden_cm', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (68 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="song_from_a_secret_garden_cm-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/song-from-a-secret-garden-cm-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="song_from_a_secret_garden_cm-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/song-from-a-secret-garden-cm-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="song_from_a_secret_garden_cm-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/song-from-a-secret-garden-cm-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="song_from_a_secret_garden_cm-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/song-from-a-secret-garden-cm-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
