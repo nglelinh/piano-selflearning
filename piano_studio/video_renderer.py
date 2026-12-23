@@ -124,19 +124,29 @@ def _prepare_system_stage(
     tempo_ratio: float,
     font_title: ImageFont.ImageFont,
     font_meta: ImageFont.ImageFont,
+    backing_mode: bool = False,
+    count_in_beats: int = 0,
 ) -> tuple[Image.Image, dict[int, tuple[int, int]], tuple[int, int], tuple[float, int, int]]:
     """Build the cached top-half frame (header + active system + next-system preview) and transform."""
     stage = Image.new("RGB", (WIDTH, KEYBOARD_TOP), (255, 255, 255))
     draw = ImageDraw.Draw(stage)
 
-    # Top dark academic header bar (#202020)
-    draw.rectangle([0, 0, WIDTH, HEADER_H], fill=(32, 32, 32))
+    # Top dark academic header bar (#202020; emerald accent bar in backing-track mode)
+    draw.rectangle([0, 0, WIDTH, HEADER_H], fill=(24, 34, 30) if backing_mode else (32, 32, 32))
+    if backing_mode:
+        draw.rectangle([0, HEADER_H - 4, WIDTH, HEADER_H], fill=(16, 185, 129))
     bpm_eff = int(round(float(score.get("bpm", 84)) * tempo_ratio))
     speed_label = f"{int(round(tempo_ratio * 100))}% ({bpm_eff} BPM)"
-    badge = f"Tốc độ: {speed_label}   |   Tay phải (Xanh dương)  ·  Tay trái (Xanh tím)"
+    if backing_mode:
+        ci_note = f"  ·  Đếm nhịp 1–{count_in_beats}" if count_in_beats > 0 else ""
+        badge = f"NHẠC NỀN ĐÁNH THEO: {speed_label}   |   Không tiếng piano{ci_note}"
+        badge_col = (167, 243, 208)
+    else:
+        badge = f"Tốc độ: {speed_label}   |   Tay phải (Xanh dương)  ·  Tay trái (Xanh tím)"
+        badge_col = (212, 212, 216)
     bbox = draw.textbbox((0, 0), badge, font=font_meta)
     bw = bbox[2] - bbox[0]
-    draw.text((WIDTH - bw - 28, 21), badge, fill=(212, 212, 216), font=font_meta)
+    draw.text((WIDTH - bw - 28, 21), badge, fill=badge_col, font=font_meta)
 
     key_short = score.get("key", "C Major").split("(")[0].strip()
     title_text = f"{score['title']}  —  {key_short}  |  {score.get('time_signature', '4/4')}"
@@ -456,6 +466,46 @@ def _compute_note_fx_tracks(
     return notes_by_sys, ball_by_sys
 
 
+def _build_count_in_banner(
+    beat_idx: int,
+    total_beats: int,
+    bpm: float,
+    font_label: ImageFont.ImageFont,
+    font_num: ImageFont.ImageFont,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Pre-render a crisp rounded-pill count-in banner (RGB + alpha) for beat_idx in 1..total_beats."""
+    bw, bh = 660, 88
+    img = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(img)
+    dr.rounded_rectangle([2, 2, bw - 3, bh - 3], radius=22, fill=(15, 23, 42, 224), outline=(16, 185, 129, 240), width=3)
+    label = f"CHUẨN BỊ VÀO BÀI ({int(round(bpm))} BPM)"
+    dr.text((28, 13), label, fill=(167, 243, 208, 255), font=font_label)
+    # Beat circles 1..total_beats
+    n = max(1, total_beats)
+    step = 62
+    start_x = bw - 44 - (n - 1) * step
+    cy = 44
+    for i in range(1, n + 1):
+        cx = start_x + (i - 1) * step
+        r = 22 if i == beat_idx else 17
+        if i == beat_idx:
+            fill = (16, 185, 129, 255) if i == 1 else (56, 189, 248, 255)
+            tcol = (15, 23, 42, 255)
+        elif i < beat_idx:
+            fill = (51, 65, 85, 220)
+            tcol = (148, 163, 184, 255)
+        else:
+            fill = (30, 41, 59, 210)
+            tcol = (203, 213, 225, 255)
+        dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
+        nb = dr.textbbox((0, 0), str(i), font=font_num)
+        nw, nh = nb[2] - nb[0], nb[3] - nb[1]
+        dr.text((cx - nw / 2, cy - nh / 2 - 2), str(i), fill=tcol, font=font_num)
+    dr.text((28, 46), f"Phách {beat_idx} / {n}", fill=(248, 250, 252, 255), font=font_label)
+    arr = np.array(img, dtype=np.float32)
+    return arr[:, :, :3], arr[:, :, 3:4] / 255.0
+
+
 def render_split_screen_video(
     score: dict[str, Any],
     system_crops: list[SystemCrop],
@@ -466,6 +516,8 @@ def render_split_screen_video(
     tempo_ratio: float = 1.0,
     lead_in_s: float = 1.0,
     note_effects: bool = True,
+    backing_mode: bool = False,
+    count_in_beats: int = 0,
 ) -> Path:
     """Render 1920x1080 30fps H.264/AAC Split-Screen MP4 video with glowing active noteheads & bouncing ball."""
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -498,7 +550,10 @@ def render_split_screen_video(
     stage_transforms: list[tuple[float, int, int]] = []
     for s_i, sc in enumerate(system_crops):
         nxt = system_crops[s_i + 1] if s_i + 1 < len(system_crops) else None
-        st_img, mx_map, cy_band, xform = _prepare_system_stage(sc, nxt, score, tempo_ratio, font_title, font_meta)
+        st_img, mx_map, cy_band, xform = _prepare_system_stage(
+            sc, nxt, score, tempo_ratio, font_title, font_meta,
+            backing_mode=backing_mode, count_in_beats=count_in_beats,
+        )
         stages_np.append((np.array(st_img, dtype=np.uint8), mx_map, cy_band))
         stage_transforms.append(xform)
 
@@ -513,6 +568,14 @@ def render_split_screen_video(
     lh_glow_rgb, lh_glow_a = _make_glow_sprite(24, (99, 102, 241), (224, 231, 255))
     ball_rgb, ball_a = _make_ball_sprite(11)
     trail_rgb, trail_a = _make_glow_sprite(7, (251, 191, 36), (254, 243, 199))
+
+    # Pre-render visual count-in pills for backing-track mode (1..count_in_beats)
+    count_in_banners: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    if backing_mode and count_in_beats > 0 and lead_in_s > 0.1:
+        font_ci_lbl = _load_font(17, bold=True)
+        font_ci_num = _load_font(22, bold=True)
+        for bi in range(1, count_in_beats + 1):
+            count_in_banners[bi] = _build_count_in_banner(bi, count_in_beats, bpm, font_ci_lbl, font_ci_num)
 
     kb_cache: dict[tuple[tuple[int, str], ...], np.ndarray] = {}
 
@@ -602,6 +665,15 @@ def render_split_screen_video(
             sys_i = measure_to_sys.get(m_idx, 0)
             stage_arr, m_x_map, (cursor_y0, cursor_y1) = stages_np[sys_i]
             frame_buf[:KEYBOARD_TOP, :, :] = stage_arr
+
+            if beat_pos < 0 and count_in_banners:
+                ci_beat = min(count_in_beats, max(1, int(t / sec_per_beat) + 1))
+                b_rgb, b_a = count_in_banners[ci_beat]
+                bh, bw = b_rgb.shape[:2]
+                bx0 = (WIDTH - bw) // 2
+                by0 = SHEET_STAGE_TOP + 458
+                roi = frame_buf[by0:by0 + bh, bx0:bx0 + bw, :].astype(np.float32)
+                frame_buf[by0:by0 + bh, bx0:bx0 + bw, :] = (roi * (1.0 - b_a) + b_rgb * b_a).astype(np.uint8)
 
             if beat_pos >= 0 and m_idx in m_x_map:
                 mx0, mx1 = m_x_map[m_idx]
