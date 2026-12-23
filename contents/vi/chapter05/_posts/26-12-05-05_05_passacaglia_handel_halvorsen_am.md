@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đ�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('passacaglia_handel_halvorsen_am', 'slow', this)">Bản tập chậm — 75% (81 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('passacaglia_handel_halvorsen_am', 'full', this)">Bản chuẩn — 100% (108 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('passacaglia_handel_halvorsen_am', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (81 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('passacaglia_handel_halvorsen_am', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (108 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="passacaglia_handel_halvorsen_am-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/passacaglia-handel-halvorsen-am-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="passacaglia_handel_halvorsen_am-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/passacaglia-handel-halvorsen-am-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="passacaglia_handel_halvorsen_am-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/passacaglia-handel-halvorsen-am-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="passacaglia_handel_halvorsen_am-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/passacaglia-handel-halvorsen-am-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

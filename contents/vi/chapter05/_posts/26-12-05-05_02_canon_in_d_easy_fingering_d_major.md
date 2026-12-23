@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('canon_in_d_easy_fingering_d_major', 'slow', this)">Bản tập chậm — 75% (75 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('canon_in_d_easy_fingering_d_major', 'full', this)">Bản chuẩn — 100% (100 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('canon_in_d_easy_fingering_d_major', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (75 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('canon_in_d_easy_fingering_d_major', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (100 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="canon_in_d_easy_fingering_d_major-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/canon-in-d-easy-fingering-d-major-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="canon_in_d_easy_fingering_d_major-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/canon-in-d-easy-fingering-d-major-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="canon_in_d_easy_fingering_d_major-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/canon-in-d-easy-fingering-d-major-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="canon_in_d_easy_fingering_d_major-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/canon-in-d-easy-fingering-d-major-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

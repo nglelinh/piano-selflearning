@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('autumn_leaves_reharmonization_6_parts', 'slow', this)">Bản tập chậm — 75% (135 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('autumn_leaves_reharmonization_6_parts', 'full', this)">Bản chuẩn — 100% (180 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('autumn_leaves_reharmonization_6_parts', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (135 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('autumn_leaves_reharmonization_6_parts', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (180 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="autumn_leaves_reharmonization_6_parts-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-reharmonization-6-parts-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="autumn_leaves_reharmonization_6_parts-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-reharmonization-6-parts-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="autumn_leaves_reharmonization_6_parts-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-reharmonization-6-parts-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="autumn_leaves_reharmonization_6_parts-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/autumn-leaves-reharmonization-6-parts-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

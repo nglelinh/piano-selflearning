@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đ�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('arabesque_op100_no2_burgmuller', 'slow', this)">Bản tập chậm — 75% (90 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('arabesque_op100_no2_burgmuller', 'full', this)">Bản chuẩn — 100% (120 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('arabesque_op100_no2_burgmuller', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (90 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('arabesque_op100_no2_burgmuller', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (120 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="arabesque_op100_no2_burgmuller-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/arabesque-op100-no2-burgmuller-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="arabesque_op100_no2_burgmuller-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/arabesque-op100-no2-burgmuller-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="arabesque_op100_no2_burgmuller-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/arabesque-op100-no2-burgmuller-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="arabesque_op100_no2_burgmuller-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/arabesque-op100-no2-burgmuller-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
