@@ -460,6 +460,18 @@ def _build_backing_midi(
         m_beats = float(measure.get("beats", default_beats))
         energy = energies[m_idx] if m_idx < len(energies) else 0.5
         is_last = (m_idx == n_measures - 1)
+
+        # Pickup bar detection (e.g. Kiss the Rain Bar 1: no chord, no LH, RH enters late on beat >= 1.5)
+        if m_idx == 0 and not measure.get("chord") and not measure.get("lh"):
+            rh_evs = measure.get("rh", [])
+            if rh_evs and min(float(ev.get("beat", 0.0)) for ev in rh_evs) >= 1.5:
+                m_tick = int(round(cur_beat * TICKS_PER_BEAT))
+                for b in range(int(min(round(m_beats), math.floor(min(float(ev.get("beat", 0.0)) for ev in rh_evs))))):
+                    bt = m_tick + b * TICKS_PER_BEAT
+                    trk_drums.note(bt, 100, 9, 77, 54 if b == 0 else 44)
+                chords_log.append({"measure": 1, "root_pc": -1})
+                cur_beat += m_beats
+                continue
         is_intro = (m_idx < 4 and n_measures >= 16)
         is_outro = (m_idx >= n_measures - 3 and n_measures >= 16)
 
