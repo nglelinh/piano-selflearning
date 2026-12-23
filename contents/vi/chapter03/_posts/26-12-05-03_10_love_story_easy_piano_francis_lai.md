@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('love_story_easy_piano_francis_lai', 'slow', this)">Bản tập chậm — 75% (63 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('love_story_easy_piano_francis_lai', 'full', this)">Bản chuẩn — 100% (84 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('love_story_easy_piano_francis_lai', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (63 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('love_story_easy_piano_francis_lai', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (84 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="love_story_easy_piano_francis_lai-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/love-story-easy-piano-francis-lai-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="love_story_easy_piano_francis_lai-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/love-story-easy-piano-francis-lai-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="love_story_easy_piano_francis_lai-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/love-story-easy-piano-francis-lai-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="love_story_easy_piano_francis_lai-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/love-story-easy-piano-francis-lai-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
