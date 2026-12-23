@@ -638,7 +638,7 @@ def render_split_screen_video(
         "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
         "-c:a", "aac",
-        "-b:a", "128k",
+        "-b:a", "192k" if backing_mode else "128k",
         "-shortest",
         str(output_mp4),
     ]
