@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('last_christmas_easy_c_major_thaitv', 'slow', this)">Bản tập chậm — 75% (128 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('last_christmas_easy_c_major_thaitv', 'full', this)">Bản chuẩn — 100% (170 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('last_christmas_easy_c_major_thaitv', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (128 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('last_christmas_easy_c_major_thaitv', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (170 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="last_christmas_easy_c_major_thaitv-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/last-christmas-easy-c-major-thaitv-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="last_christmas_easy_c_major_thaitv-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/last-christmas-easy-c-major-thaitv-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="last_christmas_easy_c_major_thaitv-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/last-christmas-easy-c-major-thaitv-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="last_christmas_easy_c_major_thaitv-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/last-christmas-easy-c-major-thaitv-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 

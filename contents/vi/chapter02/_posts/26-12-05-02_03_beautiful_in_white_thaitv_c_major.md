@@ -29,12 +29,20 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
   <div class="piano-tab-bar">
     <button type="button" class="piano-tab-btn active" onclick="switchPianoVideo('beautiful_in_white_thaitv_c_major', 'slow', this)">Bản tập chậm — 75% (57 BPM)</button>
     <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('beautiful_in_white_thaitv_c_major', 'full', this)">Bản chuẩn — 100% (76 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('beautiful_in_white_thaitv_c_major', 'backing-slow', this)">🎻 Nhạc nền đánh theo — 75% (57 BPM)</button>
+    <button type="button" class="piano-tab-btn" onclick="switchPianoVideo('beautiful_in_white_thaitv_c_major', 'backing-full', this)">🎻 Nhạc nền đánh theo — 100% (76 BPM)</button>
   </div>
   <div class="piano-video-pane active" id="beautiful_in_white_thaitv_c_major-slow">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/beautiful-in-white-thaitv-c-major-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
   <div class="piano-video-pane" id="beautiful_in_white_thaitv_c_major-full">
     <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/beautiful-in-white-thaitv-c-major-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="beautiful_in_white_thaitv_c_major-backing-slow">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/beautiful-in-white-thaitv-c-major-backing-75.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
+  </div>
+  <div class="piano-video-pane" id="beautiful_in_white_thaitv_c_major-backing-full">
+    <video controls preload="metadata" playsinline><source src="{{ '/assets/videos/beautiful-in-white-thaitv-c-major-backing-100.mp4' | relative_url }}" type="video/mp4">Trình duyệt không hỗ trợ phát video MP4.</video>
   </div>
 </div>
 
