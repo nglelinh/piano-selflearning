@@ -347,12 +347,34 @@ def engrave_json_sheet(
         page_meta: list[dict[str, Any]] = []
 
         if page_idx == 0:
+            from reportlab.pdfbase import pdfmetrics
+            from reportlab.pdfbase.ttfonts import TTFont
+
+            title_font, sub_font = "Helvetica-Bold", "Helvetica"
+            dv_bold = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+            dv_reg = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+            if dv_bold.exists() and dv_reg.exists():
+                if "DejaVuSans-Bold" not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont("DejaVuSans-Bold", str(dv_bold)))
+                if "DejaVuSans" not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont("DejaVuSans", str(dv_reg)))
+                title_font, sub_font = "DejaVuSans-Bold", "DejaVuSans"
+
+            max_text_w = page_w - 2 * margin_x
+            title_text = score["title"]
+            t_size = 16.0
+            while t_size > 10.5 and pdfmetrics.stringWidth(title_text, title_font, t_size) > max_text_w:
+                t_size -= 0.5
             c.setFillColorRGB(0.08, 0.08, 0.08)
-            c.setFont("Helvetica-Bold", 18)
-            c.drawCentredString(page_w / 2.0, page_h - 48, score["title"])
-            c.setFont("Helvetica", 10.5)
-            c.setFillColorRGB(0.35, 0.35, 0.35)
+            c.setFont(title_font, t_size)
+            c.drawCentredString(page_w / 2.0, page_h - 48, title_text)
+
             subtitle = f"{score.get('composer', 'Piano Self-Learning')}  |  Key: {score.get('key', 'C Major')}  |  Tempo: {score.get('bpm', 84)} BPM"
+            s_size = 9.5
+            while s_size > 7.0 and pdfmetrics.stringWidth(subtitle, sub_font, s_size) > max_text_w:
+                s_size -= 0.5
+            c.setFont(sub_font, s_size)
+            c.setFillColorRGB(0.35, 0.35, 0.35)
             c.drawCentredString(page_w / 2.0, page_h - 66, subtitle)
             y_cursor = page_h - 118.0
         else:
