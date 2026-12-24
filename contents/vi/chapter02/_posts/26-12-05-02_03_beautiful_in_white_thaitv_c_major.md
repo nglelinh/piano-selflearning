@@ -23,7 +23,7 @@ Bản chuyển soạn dễ **Beautiful in White** (32 ô nhịp liên tục — 
 
 ## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
 
-Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo phách và dòng xem trước; nửa dưới là bàn phím 61 phím góc nhìn thẳng trên xuống có dán nhãn `C–B` và highlight màu phân biệt **Tay phải (xanh dương)** / **Tay trái (xanh tím)**.
+Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đồng bộ 2 tay**, **viên bi nhảy vòng cung theo giai điệu** và dòng xem trước; nửa dưới là bàn phím 61 phím góc nhìn thẳng trên xuống có dán nhãn `C–B` và highlight màu phân biệt **Tay phải (xanh dương)** / **Tay trái (xanh tím)**.
 
 <div class="piano-video-tabs" data-video-group="beautiful_in_white_thaitv_c_major">
   <div class="piano-tab-bar">
@@ -47,8 +47,6 @@ Nửa trên hiển thị bản nhạc gốc với con trỏ xanh chạy theo ph�
 </div>
 
 ## 3. Sheet nhạc đọc trực tiếp & tải PDF
-
-> **Gợi ý đọc khóa Fa:** Tên nốt nhạc tay trái (`C–B`) được in trực tiếp bằng màu **xanh tím** bên dưới từng nốt ở dòng khóa Fa trên cả ảnh sheet và file PDF tải về để bạn tập đọc nhanh và khớp với màu highlight tay trái trên bàn phím.
 
 <div class="piano-sheet-actions">
   <a class="piano-download-btn" href="{{ '/assets/sheets/beautiful-in-white-thaitv-c-major/beautiful-in-white-thaitv-c-major.pdf' | relative_url }}" download>Tải file PDF để in (Beautiful in White (Easy — ThaiTV).pdf)</a>
