@@ -9,7 +9,7 @@ categories:
 lesson_type: required
 ---
 
-Bản tình ca Ballad bất hủ **Boulevard** (Dan Byrd, 1980 — *"I don't know why, you said goodbye..."*, thường được biết tới rộng rãi qua bản cover piano sâu lắng của **Linh Nhi · Lớp Nhạc Sắc Màu**) — **32 ô nhịp**, giọng **A Minor** (0 dấu hóa), nhịp **4/4** (`♩ = 64` BPM). Bản chuyển soạn giữ trọn màu sắc trữ tình với vòng hòa âm `Am(add9) – Dm(add9) – F – E` đặc trưng, điệp khúc chuyển bậc `Am – Dm – G – C` và cao trào bè đôi lắng đọng ở cuối bài.
+Bản tình ca Ballad bất hủ **Boulevard** (Dan Byrd, 1980 — *"I don't know why, you said goodbye..."*, chuyển soạn theo bản cover sâu lắng của **Linh Nhi · Lớp Nhạc Sắc Màu**) — **32 ô nhịp**, giọng **A Minor** (0 dấu hóa), nhịp **4/4** (`♩ = 64` BPM). Bản nhạc khắc chuẩn xuất bản với đầy đủ ký hiệu hợp âm, liên ba móc đơn đặc trưng, điệp khúc mô tiến `Am – Dm – G – C`, đoạn cao trào quãng tám (8va) và Coda lắng đọng.
 
 ## 1. Thông số kỹ thuật nhanh
 
@@ -18,7 +18,7 @@ Bản tình ca Ballad bất hủ **Boulevard** (Dan Byrd, 1980 — *"I don't kno
   <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>4/4</span></div>
   <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 48 BPM (75%) · ♩ = 64 BPM (100%)</span></div>
   <div class="piano-spec-item"><strong>Trình độ</strong><span>Sơ trung cấp (Chương 2 · Ballad quốc tế bất hủ, rải hợp âm add9)</span></div>
-  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Rải hợp âm Ballad add9 tay trái mượt mà (1–5–8–9–10), giữ giai điệu hát ngân vang ở tay phải, làm chủ nốt dẫn G# hòa âm trên hợp âm E, và nhấn bè đôi ấm áp ở điệp khúc cao trào</span></div>
+  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Rải hợp âm Ballad add9 tay trái mượt mà (1–5–8–9–10), kiểm soát liên ba móc đơn ở câu hát Lời 1 & 2, giữ nốt dẫn G# hòa âm trên hợp âm E, và nhấn bè đôi ấm áp ở Điệp khúc 2</span></div>
 </div>
 
 ## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
@@ -62,13 +62,13 @@ Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đ�
 ## 4. Ghi chú luyện tập từng đoạn
 
 <div class="piano-practice-callout">
-  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Điểm dễ vấp nhất của bài là thế rải hợp âm **add9** tay trái (`A2–E3–A3–B3–C4`, `D3–A3–D4–E4–F4`) đòi hỏi cổ tay xoay tròn mềm mại, không gồng khi vắt ngón qua bậc 8–9–10. Ngoài ra, hãy chú ý nốt dẫn **`G#3`/`G#4`/`G#5`** mỗi khi chuyển sang hợp âm **`E`** (Ô 4, 8, 16, 20, 28, 31) và giữ nhịp lấy đà 3 nốt móc đơn (`I don't know` — phách 3.5–4.5) thật đều trước khi rơi vào phách 1.
+  <strong>Chỗ dễ vấp cần đánh dấu trước:</strong> Điểm dễ vấp nhất là thế rải hợp âm **add9** tay trái (`A2–E3–A3–B3–C4`, `D2–A2–D3–E3–F3`) cần cổ tay xoay tròn mềm mại, cùng 2 nhóm **liên ba móc đơn** tay phải (`C5–B4–A4` và `B4–A4–G#4`) trên nền 4 móc đơn đều của tay trái ở Ô 4, 8 và 20. Hãy tập chậm ở tốc độ 75% (48 BPM) để tay phải hát thật tự nhiên trên dòng arpeggio đều đặn của tay trái.
 </div>
 
-- **Mở đầu & Đoạn A1 (Ô 1–9) — Lời 1: "I don't know why, you said goodbye" (Ô 1–9):** Ô 1 rải nhẹ `Am(add9)` cùng 3 nốt lấy đà `A4–B4–C5`, mở ra hai câu Lời 1 đầy hoài niệm trên vòng hòa âm `Am(add9) – Dm(add9) – F – E – Am(add9)`.
-- **Đoạn B1 (Ô 10–17) — Điệp khúc 1: "Never knew, that it would go so far" (Ô 10–17):** Hai vế giai điệu mô tiến đi xuống một bậc (`Am – Dm` → `G – C`) rất dễ thuộc, rồi khép lại ấm áp qua `F – E – Am(add9)`.
-- **Đoạn A2 (Ô 18–21) — Lời 2 dày hòa âm: "Just one more chance, another dance" (Ô 18–21):** Tái hiện giai điệu chính với bè đôi quãng 3 và quãng 6 ở phách 1 tay phải (`C5–E5`, `A4–F5`, `C5–A5`, `B4–G#5`) tạo chiều sâu cảm xúc.
-- **Đoạn B2 & Coda (Ô 22–32) — Điệp khúc bè đôi cao trào & Dư âm đại lộ (Ô 22–32):** Điệp khúc tái hiện dày dặn hơn với bè đôi quãng 6 ấm áp ở tay phải trên nền rải `add9` tay trái, sau đó hạ dần cường độ qua 3 ô Coda `Dm(add9) – F – E – Am(add9)` khép bài đầy lắng đọng.
+- **Mở đầu & Đoạn A1 (Ô 1–9) — Lời 1: "I don't know why, you said goodbye" (Ô 1–9):** Ô 1 rải nhẹ `Am(add9)` cùng 3 nốt lấy đà `A4–B4–C5` rơi xuống `E4` (*"why"*) và `F4` (*"bye"*), sau đó xử lý mềm mại 2 nhóm liên ba `C5–B4–A4` và `B4–A4–G#4` trên vòng `F – E – Am(add9)`.
+- **Đoạn B1 (Ô 10–17) — Điệp khúc 1: "Never knew, that it would go so far" (Ô 10–17):** Giai điệu mở lên `E5–D5–C5` rồi mô tiến đi xuống một bậc (`Am – Dm` → `G – C`, kết chữ *"Boulevard"* ngân dài trên `E5`), trước khi lắng về `Am(add9)` ở Ô 17.
+- **Đoạn A2 (Ô 18–21) — Lời 2 quãng tám sáng trong (8va) (Ô 18–21):** Nâng toàn bộ câu Lời 2 (*"Just one more chance, another dance"*) lên một quãng tám (`E5–C6`) giống bản cover của Linh Nhi, tạo cảm giác trong trẻo, khắc khoải.
+- **Đoạn B2 & Coda (Ô 22–32) — Điệp khúc bè đôi & Dư âm đại lộ (Ô 22–32):** Điệp khúc tái hiện dày dặn hơn với bè đôi quãng 3 và quãng 6 ấm áp ở tay phải trên nền rải `add9` tay trái, rồi khép lại nhẹ nhàng qua 3 ô Coda `Dm(add9) – F – E – Am(add9)`.
 
 ### Quy trình tập từng tay trước khi ghép
 
