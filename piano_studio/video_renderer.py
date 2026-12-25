@@ -25,9 +25,9 @@ FPS = 30
 # Layout geometry
 HEADER_H = 62
 SHEET_STAGE_TOP = HEADER_H
-SHEET_STAGE_H = 598  # Active system + next-system preview
-KEYBOARD_TOP = SHEET_STAGE_TOP + SHEET_STAGE_H  # y = 660
-KEYBOARD_H = HEIGHT - KEYBOARD_TOP  # 420 px
+SHEET_STAGE_H = 808  # Expanded active system + next-system preview for easy reading
+KEYBOARD_TOP = SHEET_STAGE_TOP + SHEET_STAGE_H  # y = 870
+KEYBOARD_H = HEIGHT - KEYBOARD_TOP  # 210 px (compact half-height keyboard)
 
 # 61-key keyboard: C2 (MIDI 36) to C7 (MIDI 96)
 MIDI_START = 36
@@ -70,9 +70,9 @@ def _build_keyboard_geometry() -> tuple[list[dict[str, Any]], list[dict[str, Any
     pad_x = 18
     avail_w = WIDTH - 2 * pad_x
     kw = avail_w / n_white
-    top_y = KEYBOARD_TOP + 22
-    white_h = KEYBOARD_H - 36
-    black_h = int(white_h * 0.62)
+    top_y = KEYBOARD_TOP + 12
+    white_h = KEYBOARD_H - 22
+    black_h = int(white_h * 0.60)
     black_w = kw * 0.62
 
     white_keys: list[dict[str, Any]] = []
@@ -155,11 +155,11 @@ def _prepare_system_stage(
         title_text = title_text[:-2].rstrip() + "…"
     draw.text((28, 17), title_text, fill=(255, 255, 255), font=font_title)
 
-    # Active system (upper 370px of stage)
-    active_box_h = 370
-    active_img, scale = _fit_system_image(active_sys.image, WIDTH - 80, active_box_h)
+    # Active system (expanded upper 540px of stage for crystal-clear reading)
+    active_box_h = 540
+    active_img, scale = _fit_system_image(active_sys.image, WIDTH - 48, active_box_h)
     ax0 = (WIDTH - active_img.size[0]) // 2
-    ay0 = SHEET_STAGE_TOP + 18 + (active_box_h - active_img.size[1]) // 2
+    ay0 = SHEET_STAGE_TOP + 14 + (active_box_h - active_img.size[1]) // 2
     stage.paste(active_img, (ax0, ay0))
 
     measure_x_map: dict[int, tuple[int, int]] = {}
@@ -167,10 +167,10 @@ def _prepare_system_stage(
         measure_x_map[m_idx] = (ax0 + int(round(mx0 * scale)), ax0 + int(round(mx1 * scale)))
 
     # Divider line & Next-system preview strip
-    preview_y = SHEET_STAGE_TOP + 402
+    preview_y = SHEET_STAGE_TOP + 570
     draw.line([(40, preview_y), (WIDTH - 40, preview_y)], fill=(229, 231, 235), width=2)
     if next_sys is not None:
-        prev_img, _ = _fit_system_image(next_sys.image, WIDTH - 140, 175)
+        prev_img, _ = _fit_system_image(next_sys.image, WIDTH - 140, 218)
         arr = np.array(prev_img, dtype=np.float32)
         arr = arr * 0.55 + 255.0 * 0.45
         faded = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
@@ -221,7 +221,7 @@ def _draw_keyboard(
         bbox = draw.textbbox((0, 0), label, font=fnt)
         tw = bbox[2] - bbox[0]
         cx = (x0 + x1) // 2 - tw // 2
-        draw.text((cx, y1 - 36), label, fill=text_col, font=fnt)
+        draw.text((cx, y1 - 32), label, fill=text_col, font=fnt)
 
     for bk in black_keys:
         m = bk["midi"]
@@ -671,7 +671,7 @@ def render_split_screen_video(
                 b_rgb, b_a = count_in_banners[ci_beat]
                 bh, bw = b_rgb.shape[:2]
                 bx0 = (WIDTH - bw) // 2
-                by0 = SHEET_STAGE_TOP + 458
+                by0 = SHEET_STAGE_TOP + 635
                 roi = frame_buf[by0:by0 + bh, bx0:bx0 + bw, :].astype(np.float32)
                 frame_buf[by0:by0 + bh, bx0:bx0 + bw, :] = (roi * (1.0 - b_a) + b_rgb * b_a).astype(np.uint8)
 
