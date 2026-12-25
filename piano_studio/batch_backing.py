@@ -114,7 +114,7 @@ def _render_count_in_clip(
         bh, bw = b_rgb.shape[:2]
         fr = base.copy()
         bx0 = max(0, (WIDTH - bw) // 2)
-        by0 = SHEET_STAGE_TOP + 458
+        by0 = SHEET_STAGE_TOP + 635
         roi = fr[by0:by0 + bh, bx0:bx0 + bw, :].astype(np.float32)
         fr[by0:by0 + bh, bx0:bx0 + bw, :] = (roi * (1.0 - b_a) + b_rgb * b_a).astype(np.uint8)
         beat_frames[bi] = fr
