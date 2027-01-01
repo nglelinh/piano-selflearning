@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "04-17 04-17 Happy New Year (Piano Solo — ABBA · C Major)"
+title: "04-17 Happy New Year (Piano Solo — ABBA · C Major)"
 chapter: '04'
 order: 17
 lang: vi
@@ -18,7 +18,7 @@ Bản chuyển soạn piano solo đầy đủ 67 ô nhịp ở nhịp **2/4** (g
   <div class="piano-spec-item"><strong>Nhịp (Time Signature)</strong><span>2/4</span></div>
   <div class="piano-spec-item"><strong>Tốc độ tập chậm / chuẩn</strong><span>♩ = 60 BPM (75%) · ♩ = 80 BPM (100%)</span></div>
   <div class="piano-spec-item"><strong>Trình độ</strong><span>Trung cấp (Intermediate Piano Solo)</span></div>
-  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>['Hợp âm rải móc đơn tay trái (arpeggio đệm ballad) kết hợp nốt bass chuyển giọng mượt mà (C → A/C# → Dm)', 'Giai điệu đảo phách và móc đơn luyến láy đặc trưng của khúc mở đầu và điệp khúc Happy New Year', 'Giữ ngân hợp âm chụm ở intro (mô-típ 3 nốt lặp lại ở tay phải trên nền C – Em/B – Dm/A – G)', 'Đổi pedal sạch theo từng ô nhịp 2/4 để giữ tiếng đàn trong trẻo, không bị nhòe hòa âm']</span></div>
+  <div class="piano-spec-item piano-spec-wide"><strong>Kỹ thuật trọng tâm</strong><span>Hợp âm rải móc đơn tay trái kết hợp bass chuyển giọng mượt (C → A/C# → Dm) · Giai điệu móc đơn đặc trưng intro &amp; điệp khúc · Giữ ngân hợp âm chụm ở intro (C – Em/B – Dm/A – G) · Đổi pedal gọn theo từng ô nhịp 2/4</span></div>
 </div>
 
 ## 2. Video hướng dẫn Split-Screen (16:9 Full HD)
@@ -68,5 +68,5 @@ Nửa trên hiển thị bản nhạc gốc với **nốt nhạc phát sáng đ�
 
 1. **Bước 1 — Đọc & tập riêng tay phải (75% · 60 BPM):** Chơi đúng số ngón, chú ý ngân đủ trường độ và giữ cổ tay thả lỏng.
 2. **Bước 2 — Tập riêng tay trái (60 BPM):** Đảm bảo chuyển vị trí hợp âm/bass gọn gàng, không bị khựng ở vạch nhịp.
-3. **Bước 3 — Ghép hai tay từng 4 ô nhịp:** Bật **Bản tập chậm (75%)** để kiểm tra điểm rơi phách 1 và phách 3.
+3. **Bước 3 — Ghép hai tay từng 4 ô nhịp:** Bật **Bản tập chậm (75%)** để kiểm tra điểm rơi phách 1 và phách 2 trong nhịp 2/4.
 4. **Bước 4 — Hoàn thiện tốc độ chuẩn (80 BPM):** Chỉ tăng lên 100% khi đã chơi liền mạch trọn bài 3 lần không vấp.
