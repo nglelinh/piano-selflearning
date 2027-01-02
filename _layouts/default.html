@@ -13,7 +13,7 @@
       <div class="masthead">
         <div class="container">
           <h3 class="masthead-title">
-            <a href="{{ site.baseurl }}/" title="{% t home %}">{{ site.title }}</a>
+            <a href="{% if page.lang == \'en\' %}{{ site.baseurl }}/en/{% else %}{{ site.baseurl }}/{% endif %}" title="{% t home %}">{{ site.title }}</a>
             <small>{{ site.tagline }}</small>
           </h3>
           <!-- Header Actions: Search and Mezon login -->
